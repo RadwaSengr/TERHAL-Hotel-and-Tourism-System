@@ -7,7 +7,7 @@ const Database = require('better-sqlite3');
 const path = require('path');
 const fs = require('fs');
 
-const DB_PATH = path.join(__dirname, 'hotel_tourism.db');
+const DB_PATH = process.env.DB_PATH || process.env.DATABASE_PATH || path.join(__dirname, 'hotel_tourism.db');
 const SCHEMA_PATH = fs.existsSync(path.join(__dirname, 'database', 'schema.sql'))
   ? path.join(__dirname, 'database', 'schema.sql')
   : path.join(__dirname, 'schema.sql');

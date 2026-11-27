@@ -23,13 +23,20 @@ app.use(express.static(path.join(__dirname, 'public')));
 // Auto-create and seed database on first run if empty or missing
 function ensureDatabaseReady() {
   try {
+    const tableExists = db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='users'").get();
+    if (!tableExists) {
+      console.log('Database tables missing. Executing schema...');
+      if (typeof db.initializeDatabase === 'function') {
+        db.initializeDatabase();
+      }
+    }
     const userCount = db.prepare('SELECT COUNT(*) AS count FROM users').get().count;
     if (userCount === 0) {
       console.log('Detected uninitialized database. Running initial seed...');
       seed();
     }
   } catch (err) {
-    console.log('Detected uninitialized database schema. Creating tables and running seed...');
+    console.log('Detected uninitialized database schema. Creating tables and running seed...', err.message);
     if (typeof db.initializeDatabase === 'function') {
       db.initializeDatabase();
     }
@@ -93,13 +100,15 @@ app.use((err, req, res, next) => {
   });
 });
 
+const HOST = process.env.HOST || '0.0.0.0';
+
 // Start listening
 if (require.main === module) {
-  app.listen(PORT, () => {
+  app.listen(PORT, '0.0.0.0', () => {
     console.log(`====================================================`);
     console.log(`🏨 Hotel & Tourism Management System is running!`);
-    console.log(`📍 Web Application: http://localhost:${PORT}`);
-    console.log(`📍 Health Check:     http://localhost:${PORT}/api/health`);
+    console.log(`📍 Web Application: http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}`);
+    console.log(`📍 Health Check:     http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}/api/health`);
     console.log(`====================================================`);
   });
 }

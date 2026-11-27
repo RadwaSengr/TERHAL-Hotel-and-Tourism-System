@@ -278,6 +278,15 @@ erDiagram
    - **Main Web Application:** [http://localhost:3000](http://localhost:3000)
    - **System Health Endpoint:** [http://localhost:3000/api/health](http://localhost:3000/api/health)
 
+### ☁️ Cloud Deployment (Render / Railway)
+
+TERHAL is pre-configured for 1-click cloud deployment on platforms like **Render** or **Railway**:
+- **Build Command:** `npm install`
+- **Start Command:** `npm start`
+- **Host & Port:** Automatically binds to `0.0.0.0` and reads `process.env.PORT || 3000`.
+- **Database Auto-Init:** On container spin-up, `server.js` automatically creates SQLite tables and seeds the complete dataset with all Egyptian hotels, tours, promo codes, and demo accounts.
+- **Node Engine:** Requires Node `>=18.0.0` (declared in `package.json`).
+
 ---
 
 ## 🔑 Demo Accounts & Seeded Credentials
