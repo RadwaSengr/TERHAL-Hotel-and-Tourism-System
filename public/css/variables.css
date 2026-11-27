@@ -1,0 +1,193 @@
+/**
+ * Global CSS Variables & Theme Tokens (variables.css)
+ * TERHAL (ترحال) Vibrant & Energetic Travel Palette
+ * Supports Light & Dark modes, Arabic RTL, and modern typography.
+ */
+
+:root {
+  /* Typography */
+  --font-heading-en: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+  --font-body-en: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-arabic: 'Cairo', 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Default font assignments */
+  --font-family: var(--font-body-en);
+  --font-heading: var(--font-heading-en);
+
+  /* Light Theme Surfaces */
+  --bg-primary: #FFFDF9; /* Crisp Warm Ivory */
+  --bg-secondary: #FFFFFF; /* Pure White */
+  --bg-tertiary: #F8F3EC; /* Light Sand Warm Tint */
+  --bg-card: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-glass: rgba(255, 253, 249, 0.92);
+
+  --text-primary: #1A1F2C; /* Deep Obsidian Slate */
+  --text-secondary: #4A5568;
+  --text-muted: #8E9AA8;
+  --text-inverse: #FFFFFF;
+
+  --border-color: #F0E6DC; /* Subtle Warm Ivory Border */
+  --border-focus: #FF5A36;
+
+  /* Primary Brand: Vibrant Sunset Coral / Terracotta */
+  --primary: #FF5A36;
+  --primary-hover: #E04826;
+  --primary-light: rgba(255, 90, 54, 0.12);
+  --primary-rgb: 255, 90, 54;
+
+  /* Secondary Accent: Deep Red Sea Turquoise / Teal */
+  --secondary: #00A896;
+  --secondary-hover: #028072;
+  --secondary-light: rgba(0, 168, 150, 0.12);
+  --teal: #02C39A;
+
+  /* Warm Highlight Accent: Golden Sand / Amber */
+  --accent-gold: #FFB703;
+  --accent-gold-hover: #E5A502;
+  --accent-gold-light: rgba(255, 183, 3, 0.15);
+
+  /* State Badges & Indicators */
+  --success: #02C39A;
+  --success-bg: #E6FBF5;
+  --success-text: #016E57;
+
+  --warning: #FB8500;
+  --warning-bg: #FFF3E6;
+  --warning-text: #9E5300;
+
+  --danger: #EF476F;
+  --danger-bg: #FEECEF;
+  --danger-text: #A61A3D;
+
+  --info: #00A896;
+  --info-bg: #E6F7F5;
+  --info-text: #016358;
+
+  /* Vibrant Shadows */
+  --shadow-sm: 0 1px 3px rgba(26, 31, 44, 0.05);
+  --shadow-md: 0 4px 12px rgba(255, 90, 54, 0.08), 0 2px 4px rgba(26, 31, 44, 0.04);
+  --shadow-lg: 0 12px 24px rgba(255, 90, 54, 0.12), 0 4px 8px rgba(26, 31, 44, 0.04);
+  --shadow-xl: 0 20px 32px rgba(26, 31, 44, 0.12), 0 8px 16px rgba(255, 90, 54, 0.08);
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout Containers */
+  --max-width: 1280px;
+  --header-height: 74px;
+
+  /* Modern Hero & Search Card Tokens */
+  --hero-overlay: linear-gradient(180deg, rgba(11, 25, 44, 0.72) 0%, rgba(11, 25, 44, 0.88) 100%);
+  --hero-gradient-text: linear-gradient(90deg, #FFB703 0%, #2EC4B6 100%);
+  --search-card-bg: #FFFFFF;
+  --search-card-border: #F0E6DC;
+  --search-card-shadow: 0 24px 60px rgba(11, 25, 44, 0.16);
+  --cta-gradient: linear-gradient(135deg, #FF5A36 0%, #F59E0B 100%);
+  --cta-gradient-hover: linear-gradient(135deg, #E04826 0%, #D97706 100%);
+  --teal-pill-active: #00A896;
+  --trending-pill-bg: #F1F5F9;
+  --trending-pill-hover: #E2E8F0;
+  --trending-pill-active-bg: #FEF3C7;
+  --trending-pill-active-text: #92400E;
+  --trending-pill-active-border: #FCD34D;
+  --section-alt-bg: #F8FAFC;
+  --avatar-teal: #00A896;
+  --avatar-amber: #F59E0B;
+  --avatar-blue: #0284C7;
+}
+
+/* Dark Theme Surfaces: Rich Midnight Navy & Slate */
+[data-theme="dark"] {
+  --bg-primary: #0B132B; /* Rich Midnight Navy */
+  --bg-secondary: #111D42; /* Deep Navy Container */
+  --bg-tertiary: #1C2541; /* Elevated Slate-Navy */
+  --bg-card: #1C2541;
+  --bg-elevated: #243054;
+  --bg-glass: rgba(11, 19, 43, 0.92);
+
+  --search-card-bg: #111D42;
+  --search-card-border: #243054;
+  --search-card-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --teal-pill-active: #00A896;
+  --trending-pill-bg: #1C2541;
+  --trending-pill-hover: #243054;
+  --trending-pill-active-bg: rgba(255, 183, 3, 0.18);
+  --trending-pill-active-text: #FFB703;
+  --trending-pill-active-border: rgba(255, 183, 3, 0.45);
+  --section-alt-bg: #0E1736;
+
+  --search-card-bg: #1C2541;
+  --search-card-border: #27355B;
+  --search-card-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+  --section-alt-bg: #111D42;
+  --trending-pill-bg: #27355B;
+  --trending-pill-hover: #334470;
+  --trending-pill-active-bg: rgba(255, 183, 3, 0.2);
+  --trending-pill-active-text: #FFD166;
+  --trending-pill-active-border: #FFB703;
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #7E8D9F;
+  --text-inverse: #0B132B;
+
+  --border-color: #27355B;
+  --border-focus: #FF6B4A;
+
+  /* Primary Brand in Dark Mode */
+  --primary: #FF6B4A;
+  --primary-hover: #FF856A;
+  --primary-light: rgba(255, 107, 74, 0.18);
+  --primary-rgb: 255, 107, 74;
+
+  /* Secondary Accent */
+  --secondary: #02C39A;
+  --secondary-hover: #38D9B6;
+  --secondary-light: rgba(2, 195, 154, 0.18);
+  --teal: #02C39A;
+
+  /* Warm Accent */
+  --accent-gold: #FFB703;
+  --accent-gold-hover: #FFC533;
+  --accent-gold-light: rgba(255, 183, 3, 0.18);
+
+  /* State Badges in Dark Mode */
+  --success: #02C39A;
+  --success-bg: rgba(2, 195, 154, 0.18);
+  --success-text: #6EE7B7;
+
+  --warning: #FFB703;
+  --warning-bg: rgba(255, 183, 3, 0.18);
+  --warning-text: #FDE68A;
+
+  --danger: #EF476F;
+  --danger-bg: rgba(239, 71, 111, 0.18);
+  --danger-text: #FDA4AF;
+
+  --info: #00A896;
+  --info-bg: rgba(0, 168, 150, 0.18);
+  --info-text: #7DD3FC;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(255, 107, 74, 0.06);
+  --shadow-lg: 0 14px 28px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(255, 107, 74, 0.08);
+  --shadow-xl: 0 22px 36px rgba(0, 0, 0, 0.6);
+}
+
+/* RTL Typography & Direction Adjustment */
+[dir="rtl"] {
+  --font-family: var(--font-arabic);
+  --font-heading: var(--font-arabic);
+}
+
+h1, h2, h3, h4, h5, h6, .brand-logo, .hero-title {
+  font-family: var(--font-heading);
+}
