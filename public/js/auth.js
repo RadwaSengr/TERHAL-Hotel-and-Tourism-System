@@ -47,7 +47,7 @@
 
   function logout() {
     clearSession();
-    window.location.href = '/login.html';
+    window.location.href = 'login.html';
   }
 
   /**
@@ -55,13 +55,14 @@
    */
   function requireAuth(requiredRole = null) {
     if (!isLoggedIn()) {
-      window.location.href = '/login.html?redirect=' + encodeURIComponent(window.location.pathname);
+      const page = window.location.pathname.split('/').pop() || 'index.html';
+      window.location.href = 'login.html?redirect=' + encodeURIComponent(page);
       return false;
     }
 
     if (requiredRole && requiredRole === 'admin' && !isAdmin()) {
       alert('Access forbidden: Administrator privileges required.');
-      window.location.href = '/dashboard.html';
+      window.location.href = 'dashboard.html';
       return false;
     }
 

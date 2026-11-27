@@ -16,7 +16,8 @@
     if (!window.Auth.isLoggedIn()) {
       window.showToast(window.I18n.t('nav_signin') + ' required to book.', 'info');
       setTimeout(() => {
-        window.location.href = '/login.html?redirect=' + encodeURIComponent(window.location.pathname);
+        const page = window.location.pathname.split('/').pop() || 'index.html';
+        window.location.href = 'login.html?redirect=' + encodeURIComponent(page);
       }, 800);
       return;
     }
@@ -327,7 +328,7 @@
 
         // Redirect customer to their dashboard to view confirmed reservation
         setTimeout(() => {
-          window.location.href = '/dashboard.html';
+          window.location.href = 'dashboard.html';
         }, 1000);
       }
     } catch (err) {

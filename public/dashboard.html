@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ترحال | سجل حجوزاتي وإقاماتي</title>
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="stylesheet" href="css/variables.css" />
   <link rel="stylesheet" href="css/layout.css" />
   <link rel="stylesheet" href="css/components.css" />
@@ -109,7 +109,7 @@
             </div>
 
             <div style="margin-top: 1.5rem;">
-              <a href="/" class="btn btn-primary btn-block">
+              <a href="index.html" class="btn btn-primary btn-block">
                 <span>➕ حجز إقامة أو رحلة جديدة</span>
               </a>
             </div>
@@ -155,6 +155,7 @@
   </div>
 
   <!-- Core Scripts -->
+  <script src="js/mock-api.js"></script>
   <script src="js/theme.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/api.js"></script>
@@ -212,7 +213,7 @@
               <p style="color: var(--text-secondary); max-width: 480px; margin: 0 auto 1.5rem;" data-i18n="no_bookings_found">
                 ${t('no_bookings_found')}
               </p>
-              <a href="/" class="btn btn-primary" style="display: inline-flex;">استكشف فنادق ورحلات مصر</a>
+              <a href="index.html" class="btn btn-primary" style="display: inline-flex;">استكشف فنادق ورحلات مصر</a>
             </div>
           `;
           return;
@@ -291,7 +292,7 @@
 
                     <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
                       ${b.status !== 'cancelled' ? `
-                        <a href="/voucher.html?id=${b.id}" target="_blank" class="btn btn-sm btn-outline" style="border-color: var(--secondary); color: var(--secondary); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;">
+                        <a href="voucher.html?id=${b.id}" target="_blank" class="btn btn-sm btn-outline" style="border-color: var(--secondary); color: var(--secondary); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;">
                           <span>🎫</span> <span data-i18n="view_voucher_btn">${t('view_voucher_btn') || 'عرض / طباعة الفاتورة'}</span>
                         </a>
                       ` : ''}

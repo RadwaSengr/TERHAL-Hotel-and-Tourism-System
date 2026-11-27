@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ترحال | تسجيل الدخول وإنشاء حساب</title>
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="stylesheet" href="css/variables.css" />
   <link rel="stylesheet" href="css/layout.css" />
   <link rel="stylesheet" href="css/components.css" />
@@ -138,6 +138,7 @@
   </main>
 
   <!-- Core Scripts -->
+  <script src="js/mock-api.js"></script>
   <script src="js/theme.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/api.js"></script>
@@ -211,9 +212,9 @@
             if (redirect) {
               window.location.href = redirect;
             } else if (res.user.role === 'admin') {
-              window.location.href = '/admin.html';
+              window.location.href = 'admin.html';
             } else {
-              window.location.href = '/dashboard.html';
+              window.location.href = 'dashboard.html';
             }
           }, 600);
         } catch (err) {
@@ -244,9 +245,9 @@
 
           setTimeout(() => {
             if (res.user.role === 'admin') {
-              window.location.href = '/admin.html';
+              window.location.href = 'admin.html';
             } else {
-              window.location.href = '/dashboard.html';
+              window.location.href = 'dashboard.html';
             }
           }, 600);
         } catch (err) {
