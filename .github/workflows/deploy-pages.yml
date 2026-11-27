@@ -1,3 +1,4 @@
+# Official GitHub Actions workflow to deploy TERHAL to GitHub Pages
 name: Deploy TERHAL to GitHub Pages
 
 on:
@@ -6,7 +7,7 @@ on:
       - main
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+# Grant required permissions for GitHub Pages deployment
 permissions:
   contents: read
   pages: write
@@ -15,7 +16,7 @@ permissions:
 # Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -30,10 +31,10 @@ jobs:
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload Artifact
+      - name: Upload GitHub Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire contents of the public directory
+          # Direct path to the public folder containing all static HTML/CSS/JS/assets
           path: './public'
 
       - name: Deploy to GitHub Pages
