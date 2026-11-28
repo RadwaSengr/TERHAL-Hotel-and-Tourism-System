@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ترحال | تسجيل الدخول وإنشاء حساب</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body style="min-height: 100vh; display: flex; flex-direction: column;">
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="brand-logo" aria-label="TERHAL Home">
+        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="terhalCoral" x1="12" y1="8" x2="36" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF5A36"/>
+              <stop offset="100%" stop-color="#FF8C42"/>
+            </linearGradient>
+            <linearGradient id="terhalTeal" x1="6" y1="28" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00A896"/>
+              <stop offset="100%" stop-color="#02C39A"/>
+            </linearGradient>
+          </defs>
+          <circle cx="24" cy="24" r="20" stroke="url(#terhalTeal)" stroke-width="2.5" stroke-dasharray="105 18" stroke-linecap="round"/>
+          <circle cx="24" cy="4" r="2.2" fill="#FFB703"/>
+          <polygon points="33,13 26,25 21,20" fill="url(#terhalCoral)"/>
+          <polygon points="15,31 21,20 26,25" fill="#94A3B8" opacity="0.7"/>
+          <circle cx="24" cy="22" r="2" fill="#FFFFFF"/>
+          <path d="M9 32C13 29.5 17 29.5 21 32C25 34.5 29 34.5 33 32C35.5 30.5 37.5 30.2 39 31" stroke="url(#terhalTeal)" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M13 37.5C16.5 35.5 20 35.5 23.5 37.5C27 39.5 30.5 39.5 34 37.5" stroke="url(#terhalCoral)" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text" data-i18n="brand_name">TERHAL</span>
+      </a>
+
+      <nav class="nav-links" id="mainNav">
+        <a href="index.html" class="nav-link" data-i18n="nav_home">الفنادق والإقامات</a>
+        <a href="index.html#catalogSection" class="nav-link" data-i18n="nav_tours">الرحلات والتجارب</a>
+        <a href="dashboard.html" class="nav-link nav-dashboard-link" data-i18n="nav_dashboard" style="display: none;">حجوزاتي</a>
+        <a href="admin.html" class="nav-link nav-admin-link" data-i18n="nav_admin" style="display: none;">لوحة الإدارة</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-sm btn-secondary lang-toggle-btn" title="Toggle Language">English (EN)</button>
+        <button class="icon-btn theme-toggle-btn" aria-label="Toggle Theme">🌙</button>
+        <div id="nav-auth-area" class="nav-auth-area nav-user-actions"></div>
+        <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Open Navigation Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main style="display: flex; align-items: center; justify-content: center; padding: 2.5rem 1rem;">
+    <div style="max-width: 480px; width: 100%;">
+
+      <!-- Auth Card -->
+      <div class="card" style="padding: 2.25rem; box-shadow: var(--shadow-xl); border-radius: var(--radius-lg);">
+        
+        <!-- Tab selector -->
+        <div style="display: flex; border-bottom: 2px solid var(--border-color); margin-bottom: 1.75rem;">
+          <button id="tabSignin" class="btn btn-sm" style="flex: 1; border-radius: 0; border: none; border-bottom: 3px solid var(--primary); font-weight: 800; color: var(--primary); padding-bottom: 0.85rem; font-family: var(--font-heading);">
+            <span data-i18n="auth_signin_tab">تسجيل الدخول</span>
+          </button>
+          <button id="tabSignup" class="btn btn-sm" style="flex: 1; border-radius: 0; border: none; font-weight: 700; color: var(--text-muted); padding-bottom: 0.85rem; font-family: var(--font-heading);">
+            <span data-i18n="auth_signup_tab">إنشاء حساب جديد</span>
+          </button>
+        </div>
+
+        <!-- Sign In Form -->
+        <form id="signinForm">
+          <div class="form-group">
+            <label class="form-label" data-i18n="auth_email">البريد الإلكتروني</label>
+            <input type="email" id="loginEmail" class="form-control" required placeholder="admin@hotelvoyage.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="auth_password">كلمة المرور</label>
+            <input type="password" id="loginPassword" class="form-control" required placeholder="••••••••" />
+          </div>
+          <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block" style="margin-top: 1.25rem;">
+            <span data-i18n="auth_signin_btn">دخول الحساب</span>
+          </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="signupForm" style="display: none;">
+          <div class="form-group">
+            <label class="form-label" data-i18n="auth_fullname">الاسم بالكامل</label>
+            <input type="text" id="regName" class="form-control" required placeholder="كريم السيد" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="auth_email">البريد الإلكتروني</label>
+            <input type="email" id="regEmail" class="form-control" required placeholder="user@example.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="auth_phone">رقم الهاتف</label>
+            <input type="tel" id="regPhone" class="form-control" placeholder="+20 10 0000 0000" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="auth_password">كلمة المرور</label>
+            <input type="password" id="regPassword" class="form-control" required minlength="6" placeholder="6 أحرف على الأقل" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="auth_role_label">نوع الحساب</label>
+            <select id="regRole" class="form-select">
+              <option value="customer" data-i18n="auth_role_customer">عميل / نزيل (Customer)</option>
+              <option value="admin" data-i18n="auth_role_admin">مدير نظام (Administrator)</option>
+            </select>
+          </div>
+          <button type="submit" id="regSubmitBtn" class="btn btn-primary btn-block" style="margin-top: 1.25rem;">
+            <span data-i18n="auth_signup_btn">تسجيل الحساب</span>
+          </button>
+        </form>
+
+        <!-- Instant Demo Buttons -->
+        <div style="margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px dashed var(--border-color);">
+          <div style="font-size: 0.8125rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.75rem; text-align: center;" data-i18n="demo_accounts_title">
+            بيانات حسابات تجريبية سريعة
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem;">
+            <button type="button" id="demoAdminBtn" class="btn btn-secondary btn-sm" style="font-size: 0.8rem;">
+              🔑 حساب المدير (Admin)
+            </button>
+            <button type="button" id="demoCustomerBtn" class="btn btn-secondary btn-sm" style="font-size: 0.8rem;">
+              👤 حساب عميل (Customer)
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Core Scripts -->
+  <script src="js/mock-api.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+
+  <script>
+    (function () {
+      const tabSignin = document.getElementById('tabSignin');
+      const tabSignup = document.getElementById('tabSignup');
+      const signinForm = document.getElementById('signinForm');
+      const signupForm = document.getElementById('signupForm');
+
+      function showSignin() {
+        tabSignin.style.borderBottom = '3px solid var(--primary)';
+        tabSignin.style.color = 'var(--primary)';
+        tabSignup.style.borderBottom = 'none';
+        tabSignup.style.color = 'var(--text-muted)';
+        signinForm.style.display = 'block';
+        signupForm.style.display = 'none';
+      }
+
+      function showSignup() {
+        tabSignup.style.borderBottom = '3px solid var(--primary)';
+        tabSignup.style.color = 'var(--primary)';
+        tabSignin.style.borderBottom = 'none';
+        tabSignin.style.color = 'var(--text-muted)';
+        signupForm.style.display = 'block';
+        signinForm.style.display = 'none';
+      }
+
+      tabSignin.addEventListener('click', showSignin);
+      tabSignup.addEventListener('click', showSignup);
+
+      const urlParams = new URLSearchParams(window.location.search);
+      if (window.location.hash === '#register' || urlParams.get('mode') === 'register') {
+        showSignup();
+      }
+
+      // Demo buttons prefill
+      document.getElementById('demoAdminBtn').onclick = () => {
+        showSignin();
+        document.getElementById('loginEmail').value = 'admin@hotelvoyage.com';
+        document.getElementById('loginPassword').value = 'Admin@123456';
+      };
+
+      document.getElementById('demoCustomerBtn').onclick = () => {
+        showSignin();
+        document.getElementById('loginEmail').value = 'customer@gmail.com';
+        document.getElementById('loginPassword').value = 'Customer@123456';
+      };
+
+      // Handle Signin
+      signinForm.onsubmit = async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        const btn = document.getElementById('loginSubmitBtn');
+
+        try {
+          btn.disabled = true;
+          btn.textContent = window.I18n.t('loading');
+
+          const res = await window.API.post('/api/auth/login', { email, password });
+          window.Auth.saveSession(res.user, res.token);
+          window.showToast(window.I18n.t('success'), 'success');
+
+          const params = new URLSearchParams(window.location.search);
+          const redirect = params.get('redirect');
+
+          setTimeout(() => {
+            if (redirect) {
+              window.location.href = redirect;
+            } else if (res.user.role === 'admin') {
+              window.location.href = 'admin.html';
+            } else {
+              window.location.href = 'dashboard.html';
+            }
+          }, 600);
+        } catch (err) {
+          window.showToast(err.message, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = window.I18n.t('auth_signin_btn');
+        }
+      };
+
+      // Handle Signup
+      signupForm.onsubmit = async (e) => {
+        e.preventDefault();
+        const full_name = document.getElementById('regName').value;
+        const email = document.getElementById('regEmail').value;
+        const phone = document.getElementById('regPhone').value;
+        const password = document.getElementById('regPassword').value;
+        const role = document.getElementById('regRole').value;
+        const btn = document.getElementById('regSubmitBtn');
+
+        try {
+          btn.disabled = true;
+          btn.textContent = window.I18n.t('loading');
+
+          const res = await window.API.post('/api/auth/register', { full_name, email, phone, password, role });
+          window.Auth.saveSession(res.user, res.token);
+          window.showToast(window.I18n.t('success'), 'success');
+
+          setTimeout(() => {
+            if (res.user.role === 'admin') {
+              window.location.href = 'admin.html';
+            } else {
+              window.location.href = 'dashboard.html';
+            }
+          }, 600);
+        } catch (err) {
+          window.showToast(err.message, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = window.I18n.t('auth_signup_btn');
+        }
+      };
+    })();
+  </script>
+</body>
+</html>

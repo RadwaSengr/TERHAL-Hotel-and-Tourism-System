@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ترحال | سجل حجوزاتي وإقاماتي</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="brand-logo" aria-label="TERHAL Home">
+        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="terhalCoral" x1="12" y1="8" x2="36" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF5A36"/>
+              <stop offset="100%" stop-color="#FF8C42"/>
+            </linearGradient>
+            <linearGradient id="terhalTeal" x1="6" y1="28" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00A896"/>
+              <stop offset="100%" stop-color="#02C39A"/>
+            </linearGradient>
+          </defs>
+          <circle cx="24" cy="24" r="20" stroke="url(#terhalTeal)" stroke-width="2.5" stroke-dasharray="105 18" stroke-linecap="round"/>
+          <circle cx="24" cy="4" r="2.2" fill="#FFB703"/>
+          <polygon points="33,13 26,25 21,20" fill="url(#terhalCoral)"/>
+          <polygon points="15,31 21,20 26,25" fill="#94A3B8" opacity="0.7"/>
+          <circle cx="24" cy="22" r="2" fill="#FFFFFF"/>
+          <path d="M9 32C13 29.5 17 29.5 21 32C25 34.5 29 34.5 33 32C35.5 30.5 37.5 30.2 39 31" stroke="url(#terhalTeal)" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M13 37.5C16.5 35.5 20 35.5 23.5 37.5C27 39.5 30.5 39.5 34 37.5" stroke="url(#terhalCoral)" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text" data-i18n="brand_name">TERHAL</span>
+      </a>
+
+      <nav class="nav-links" id="mainNav">
+        <a href="index.html" class="nav-link" data-i18n="nav_home">الفنادق والإقامات</a>
+        <a href="index.html#catalogSection" class="nav-link" data-i18n="nav_tours">الرحلات والتجارب</a>
+        <a href="dashboard.html" class="nav-link nav-dashboard-link active" data-i18n="nav_dashboard">حجوزاتي</a>
+        <a href="admin.html" class="nav-link nav-admin-link" data-i18n="nav_admin" style="display: none;">لوحة الإدارة</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-sm btn-secondary lang-toggle-btn" title="Toggle Language">English (EN)</button>
+        <button class="icon-btn theme-toggle-btn" aria-label="Toggle Theme">🌙</button>
+        <div id="nav-auth-area" class="nav-auth-area nav-user-actions"></div>
+        <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Open Navigation Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <div class="container">
+
+      <!-- Page Header -->
+      <div style="margin-bottom: 2rem;">
+        <h1 style="font-size: 2.2rem; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 0.35rem; font-family: var(--font-heading);" data-i18n="my_bookings_title">
+          سجل حجوزاتي وإقاماتي
+        </h1>
+        <p style="color: var(--text-secondary);" data-i18n="my_bookings_desc">
+          إدارة الحجوزات النشطة، والاطلاع على إيصالات الدفع، وإمكانية إلغاء الحجز المؤهل.
+        </p>
+      </div>
+
+      <!-- Dashboard Grid: Profile Summary + Bookings List -->
+      <div class="dashboard-grid">
+
+        <!-- Sidebar / Profile Card -->
+        <aside>
+          <div class="card" style="padding: 1.5rem; position: sticky; top: 96px;">
+            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem;">
+              <div style="width: 54px; height: 54px; border-radius: var(--radius-full); background: linear-gradient(135deg, var(--primary), #FF856A); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; box-shadow: 0 4px 10px rgba(255, 90, 54, 0.3);">
+                👤
+              </div>
+              <div>
+                <h3 id="profileName" style="font-weight: 800; line-height: 1.2; font-family: var(--font-heading);">جاري التحميل...</h3>
+                <span id="profileRoleBadge" class="badge badge-role-customer" style="margin-top: 4px;">عميل</span>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.875rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+              <div>
+                <div style="color: var(--text-muted); font-size: 0.75rem;">البريد الإلكتروني</div>
+                <div id="profileEmail" style="font-weight: 600;">—</div>
+              </div>
+              <div>
+                <div style="color: var(--text-muted); font-size: 0.75rem;">رقم الهاتف</div>
+                <div id="profilePhone" style="font-weight: 600;">—</div>
+              </div>
+              <div>
+                <div style="color: var(--text-muted); font-size: 0.75rem;">إجمالي الحجوزات</div>
+                <div id="profileBookingsCount" style="font-weight: 800; color: var(--primary); font-family: var(--font-heading);">0 حجز</div>
+              </div>
+            </div>
+
+            <div class="policy-callout" style="margin-top: 1.5rem;">
+              <span>🛡️</span>
+              <div style="font-size: 0.8rem;" data-i18n="cancellation_policy_notice">
+                سياسة الإلغاء المجاني قبل 48 ساعة: يمكنك إلغاء الحجز واسترداد المبلغ بالكامل حتى 48 ساعة قبل موعد تسجيل الوصول.
+              </div>
+            </div>
+
+            <div style="margin-top: 1.5rem;">
+              <a href="index.html" class="btn btn-primary btn-block">
+                <span>➕ حجز إقامة أو رحلة جديدة</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Bookings List Section -->
+        <section>
+          <div id="bookingsList" style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <div style="text-align: center; padding: 3rem; color: var(--text-muted);" data-i18n="loading">
+              جاري تحميل سجل حجوزاتك...
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Cancellation Confirmation Modal -->
+  <div id="cancelConfirmModal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" data-i18n="confirm_cancel_title">تأكيد إلغاء الحجز</h3>
+        <button class="modal-close" id="closeCancelModalBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <div style="font-size: 2.25rem; color: var(--warning);">⚠️</div>
+          <div>
+            <p id="cancelModalDetails" style="font-weight: 700; margin-bottom: 0.25rem; font-family: var(--font-heading);"></p>
+            <p id="cancelModalPolicyNote" style="font-size: 0.875rem; color: var(--text-secondary);"></p>
+          </div>
+        </div>
+        <div id="cancelHoursWarning" class="policy-callout" style="display: none;"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="abortCancelBtn" data-i18n="cancel_btn">الاحتفاظ بالحجز</button>
+        <button type="button" class="btn btn-danger" id="executeCancelBtn" data-i18n="confirm_cancel_yes">نعم، قم بالإلغاء والاسترداد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="js/mock-api.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+
+  <script>
+    (function () {
+      let bookingsCache = [];
+      let pendingCancelId = null;
+
+      document.addEventListener('DOMContentLoaded', () => {
+        if (!window.Auth.requireAuth()) return;
+
+        const user = window.Auth.getUser();
+        if (user) {
+          document.getElementById('profileName').textContent = user.full_name;
+          document.getElementById('profileEmail').textContent = user.email;
+          document.getElementById('profilePhone').textContent = user.phone || '—';
+          document.getElementById('profileRoleBadge').textContent = user.role.toUpperCase();
+        }
+
+        loadMyBookings();
+
+        if (window.I18n) {
+          window.I18n.onChange(() => renderBookings());
+        }
+
+        setupCancelModal();
+      });
+
+      async function loadMyBookings() {
+        const listEl = document.getElementById('bookingsList');
+        const countEl = document.getElementById('profileBookingsCount');
+
+        try {
+          const res = await window.API.get('/api/bookings/my');
+          bookingsCache = res.data || [];
+          countEl.textContent = `${bookingsCache.length} حجز`;
+          renderBookings();
+        } catch (err) {
+          listEl.innerHTML = `<div style="color:var(--danger); text-align: center; padding: 2rem;">${err.message}</div>`;
+        }
+      }
+
+      function renderBookings() {
+        const listEl = document.getElementById('bookingsList');
+        const t = window.I18n.t;
+        const getLoc = window.I18n.getLocalized;
+
+        if (bookingsCache.length === 0) {
+          listEl.innerHTML = `
+            <div class="card" style="padding: 3rem; text-align: center;">
+              <div style="font-size: 3rem; margin-bottom: 1rem;">🏖️</div>
+              <h3 style="font-weight: 700; margin-bottom: 0.5rem; font-family: var(--font-heading);">لا توجد حجوزات مسجلة حتى الآن</h3>
+              <p style="color: var(--text-secondary); max-width: 480px; margin: 0 auto 1.5rem;" data-i18n="no_bookings_found">
+                ${t('no_bookings_found')}
+              </p>
+              <a href="index.html" class="btn btn-primary" style="display: inline-flex;">استكشف فنادق ورحلات مصر</a>
+            </div>
+          `;
+          return;
+        }
+
+        const now = new Date();
+
+        listEl.innerHTML = bookingsCache.map(b => {
+          const isHotel = b.booking_type === 'hotel';
+          const title = isHotel ? getLoc(b, 'room_type') : getLoc(b, 'tour_title');
+          const sub = isHotel ? `${getLoc(b, 'hotel_name')} • ${getLoc(b, 'hotel_city')}` : getLoc(b, 'tour_destination');
+          const img = isHotel ? (b.room_image || 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=600&q=80') : (b.tour_image || 'https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=600&q=80');
+
+          const checkInTime = new Date(b.check_in_date + 'T00:00:00');
+          const hoursRemaining = (checkInTime - now) / (1000 * 60 * 60);
+          const isEligibleForFreeCancel = b.status !== 'cancelled' && hoursRemaining >= 48;
+
+          return `
+            <div class="card" style="padding: 1.35rem;">
+              <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+                
+                <img src="${img}" style="width: 140px; height: 110px; border-radius: var(--radius-md); object-fit: cover;" alt="${title}" />
+
+                <div style="flex: 1; min-width: 260px;">
+                  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.35rem;">
+                    <div>
+                      <span class="badge ${isHotel ? 'badge-role-customer' : 'badge-role-admin'}" style="margin-bottom: 4px;">
+                        ${isHotel ? t('booking_type_hotel') : t('booking_type_tour')}
+                      </span>
+                      <h3 style="font-weight: 800; font-size: 1.2rem; color: var(--text-primary); font-family: var(--font-heading);">${title}</h3>
+                      <div style="font-size: 0.8125rem; color: var(--secondary); font-weight: 600;">📍 ${sub}</div>
+                    </div>
+                    <div style="text-align: end;">
+                      <div style="font-size: 1.45rem; font-weight: 800; color: var(--primary); font-family: var(--font-heading);">${window.formatPrice(b.total_price)}</div>
+                      <span class="badge badge-${b.status}" style="margin-top: 3px;">${b.status}</span>
+                    </div>
+                  </div>
+
+                  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem; background: var(--bg-tertiary); padding: 0.85rem 1rem; border-radius: var(--radius-sm); margin: 0.85rem 0; font-size: 0.8125rem;">
+                    <div>
+                      <div style="color: var(--text-muted);">${t('booking_ref')}</div>
+                      <div style="font-weight: 700;">#${b.id}</div>
+                    </div>
+                    <div>
+                      <div style="color: var(--text-muted);">${t('check_in_date')}</div>
+                      <div style="font-weight: 600;">${b.check_in_date}</div>
+                    </div>
+                    ${b.check_out_date ? `
+                      <div>
+                        <div style="color: var(--text-muted);">${t('check_out_date')}</div>
+                        <div style="font-weight: 600;">${b.check_out_date}</div>
+                      </div>
+                    ` : ''}
+                    <div>
+                      <div style="color: var(--text-muted);">${t('guests_count')}</div>
+                      <div style="font-weight: 600;">${b.guests_count} ${t('guests_unit')}</div>
+                    </div>
+                    <div>
+                      <div style="color: var(--text-muted);">${t('txn_ref')}</div>
+                      <div style="font-family: monospace; font-weight: 700;">${b.transaction_ref || 'TXN-PENDING'}</div>
+                    </div>
+                    <div>
+                      <div style="color: var(--text-muted);">حالة الدفع</div>
+                      <span class="badge badge-${b.payment_status || 'paid'}">${b.payment_status || 'paid'}</span>
+                    </div>
+                  </div>
+
+                  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">
+                      ${b.status === 'confirmed' 
+                        ? (hoursRemaining >= 48 
+                            ? `🟢 الإلغاء المجاني متاح (متبقي ${Math.floor(hoursRemaining)} ساعة)` 
+                            : `🔴 سياسة عدم الاسترداد سارية (متبقي ${Math.max(0, Math.floor(hoursRemaining))} ساعة حتى الوصول)`)
+                        : 'حالة الحجز: ' + b.status}
+                    </div>
+
+                    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                      ${b.status !== 'cancelled' ? `
+                        <a href="voucher.html?id=${b.id}" target="_blank" class="btn btn-sm btn-outline" style="border-color: var(--secondary); color: var(--secondary); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;">
+                          <span>🎫</span> <span data-i18n="view_voucher_btn">${t('view_voucher_btn') || 'عرض / طباعة الفاتورة'}</span>
+                        </a>
+                      ` : ''}
+
+                      ${b.status !== 'cancelled' ? `
+                        <button class="btn btn-sm btn-danger cancel-booking-btn" data-id="${b.id}" ${!isEligibleForFreeCancel ? 'style="opacity: 0.6;"' : ''}>
+                          <span>🚫</span> ${t('cancel_booking_btn')}
+                        </button>
+                      ` : `
+                        <span style="font-size: 0.8125rem; font-weight: 700; color: var(--danger);">
+                          ✓ تم الإلغاء واسترداد المبلغ
+                        </span>
+                      `}
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.cancel-booking-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            openCancelConfirm(id);
+          });
+        });
+      }
+
+      function openCancelConfirm(bookingId) {
+        pendingCancelId = bookingId;
+        const b = bookingsCache.find(x => x.id == bookingId);
+        if (!b) return;
+
+        const modal = document.getElementById('cancelConfirmModal');
+        const detailsEl = document.getElementById('cancelModalDetails');
+        const policyEl = document.getElementById('cancelModalPolicyNote');
+        const warningEl = document.getElementById('cancelHoursWarning');
+        const execBtn = document.getElementById('executeCancelBtn');
+        const t = window.I18n.t;
+
+        const now = new Date();
+        const checkInTime = new Date(b.check_in_date + 'T00:00:00');
+        const hoursRemaining = (checkInTime - now) / (1000 * 60 * 60);
+
+        detailsEl.textContent = `حجز #${b.id} • تاريخ الوصول: ${b.check_in_date}`;
+
+        if (hoursRemaining >= 48) {
+          policyEl.textContent = `متبقي ${Math.floor(hoursRemaining)} ساعة على موعد الوصول. هذا الحجز مؤهل لاسترداد المبلغ بالكامل ($${b.total_price}) وإعادة إتاحة الغرفة.`;
+          warningEl.style.display = 'none';
+          execBtn.disabled = false;
+        } else {
+          policyEl.textContent = `سياسة الإلغاء الصارمة: موعد الوصول بعد ${Math.max(0, Math.floor(hoursRemaining))} ساعة. لا يمكن إلغاء الحجز من حساب العميل وفقاً للشروط.`;
+          warningEl.style.display = 'flex';
+          warningEl.textContent = 'مخالفة شرط الإلغاء: الحجوزات داخل إطار 48 ساعة من الوصول غير قابلة للإلغاء أو الاسترداد للعملاء.';
+          execBtn.disabled = true;
+        }
+
+        modal.classList.add('show');
+      }
+
+      function setupCancelModal() {
+        const modal = document.getElementById('cancelConfirmModal');
+        const closeBtn = document.getElementById('closeCancelModalBtn');
+        const abortBtn = document.getElementById('abortCancelBtn');
+        const execBtn = document.getElementById('executeCancelBtn');
+
+        const close = () => {
+          modal.classList.remove('show');
+          pendingCancelId = null;
+        };
+
+        closeBtn.onclick = close;
+        abortBtn.onclick = close;
+
+        execBtn.onclick = async () => {
+          if (!pendingCancelId) return;
+          try {
+            execBtn.disabled = true;
+            execBtn.textContent = window.I18n.t('loading');
+
+            const res = await window.API.post(`/api/bookings/${pendingCancelId}/cancel`);
+            window.showToast(res.message || window.I18n.t('success'), 'success');
+            close();
+            loadMyBookings();
+          } catch (err) {
+            window.showToast(err.message, 'error');
+          } finally {
+            execBtn.disabled = false;
+            execBtn.textContent = window.I18n.t('confirm_cancel_yes');
+          }
+        };
+      }
+    })();
+  </script>
+</body>
+</html>

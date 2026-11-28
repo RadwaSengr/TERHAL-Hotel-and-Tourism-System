@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ترحال | لوحة التحكم الإدارية</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Chart.js CDN for Business Intelligence & DSS Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="brand-logo" aria-label="TERHAL Home">
+        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="terhalCoral" x1="12" y1="8" x2="36" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF5A36"/>
+              <stop offset="100%" stop-color="#FF8C42"/>
+            </linearGradient>
+            <linearGradient id="terhalTeal" x1="6" y1="28" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00A896"/>
+              <stop offset="100%" stop-color="#02C39A"/>
+            </linearGradient>
+          </defs>
+          <circle cx="24" cy="24" r="20" stroke="url(#terhalTeal)" stroke-width="2.5" stroke-dasharray="105 18" stroke-linecap="round"/>
+          <circle cx="24" cy="4" r="2.2" fill="#FFB703"/>
+          <polygon points="33,13 26,25 21,20" fill="url(#terhalCoral)"/>
+          <polygon points="15,31 21,20 26,25" fill="#94A3B8" opacity="0.7"/>
+          <circle cx="24" cy="22" r="2" fill="#FFFFFF"/>
+          <path d="M9 32C13 29.5 17 29.5 21 32C25 34.5 29 34.5 33 32C35.5 30.5 37.5 30.2 39 31" stroke="url(#terhalTeal)" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M13 37.5C16.5 35.5 20 35.5 23.5 37.5C27 39.5 30.5 39.5 34 37.5" stroke="url(#terhalCoral)" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text" data-i18n="brand_name">TERHAL</span>
+      </a>
+
+      <nav class="nav-links" id="mainNav">
+        <a href="index.html" class="nav-link" data-i18n="nav_home">الفنادق والإقامات</a>
+        <a href="index.html#catalogSection" class="nav-link" data-i18n="nav_tours">الرحلات والتجارب</a>
+        <a href="dashboard.html" class="nav-link nav-dashboard-link" data-i18n="nav_dashboard">حجوزاتي</a>
+        <a href="admin.html" class="nav-link nav-admin-link active" data-i18n="nav_admin">لوحة الإدارة</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-sm btn-secondary lang-toggle-btn" title="Toggle Language">English (EN)</button>
+        <button class="icon-btn theme-toggle-btn" aria-label="Toggle Theme">🌙</button>
+        <div id="nav-auth-area" class="nav-auth-area nav-user-actions"></div>
+        <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Open Navigation Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Admin Dashboard -->
+  <main>
+    <div class="container">
+
+      <!-- Admin Title -->
+      <div style="margin-bottom: 2rem;">
+        <h1 style="font-size: 2.2rem; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 0.35rem; font-family: var(--font-heading);" data-i18n="admin_panel_title">
+          لوحة التحكم الإدارية لمنصة ترحال
+        </h1>
+        <p style="color: var(--text-secondary);" data-i18n="admin_panel_subtitle">
+          مؤشرات الأداء المباشرة، إدارة الكتالوج السياحي والفندقي في مصر، ومتابعة العمليات.
+        </p>
+      </div>
+
+      <!-- Real-Time KPI Cards Grid -->
+      <section class="kpi-grid">
+        <!-- 1. Total Revenue -->
+        <div class="kpi-card">
+          <div class="kpi-icon coral">💰</div>
+          <div class="kpi-content">
+            <div class="kpi-value" id="kpiRevenue">0 EGP</div>
+            <div class="kpi-label" data-i18n="kpi_revenue">إجمالي الإيرادات</div>
+          </div>
+        </div>
+
+        <!-- 2. Active Bookings -->
+        <div class="kpi-card">
+          <div class="kpi-icon teal">📅</div>
+          <div class="kpi-content">
+            <div class="kpi-value" id="kpiActiveBookings">0</div>
+            <div class="kpi-label" data-i18n="kpi_active_bookings">الحجوزات النشطة</div>
+          </div>
+        </div>
+
+        <!-- 3. Registered Customers -->
+        <div class="kpi-card">
+          <div class="kpi-icon gold">👥</div>
+          <div class="kpi-content">
+            <div class="kpi-value" id="kpiCustomers">0</div>
+            <div class="kpi-label" data-i18n="kpi_total_customers">العملاء المسجلين</div>
+          </div>
+        </div>
+
+        <!-- 4. Available Rooms -->
+        <div class="kpi-card">
+          <div class="kpi-icon navy">🛏️</div>
+          <div class="kpi-content">
+            <div class="kpi-value" id="kpiAvailableRooms">0 / 0</div>
+            <div class="kpi-label" data-i18n="kpi_available_rooms">الغرف الشاغرة</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Business Intelligence (BI) Analytics & Decision Support (DSS) Section -->
+      <section style="margin-bottom: 2rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+          <div>
+            <h2 style="font-weight: 800; font-size: 1.25rem; font-family: var(--font-heading);" data-i18n="bi_analytics_title">لوحة التحليلات الاستراتيجية ودعم القرار (BI & DSS)</h2>
+            <p style="font-size: 0.8125rem; color: var(--text-muted);" data-i18n="bi_analytics_subtitle">مؤشرات الإيرادات حسب الوجهات المصرية وتوزيع الحجوزات ونسب الإشغال</p>
+          </div>
+          <button id="refreshBiBtn" class="btn btn-outline btn-sm" style="display: inline-flex; align-items: center; gap: 0.35rem;">
+            <span>🔄</span> <span data-i18n="refresh_bi_btn">تحديث الرسوم البيانية</span>
+          </button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+          <!-- Destination Revenue Bar Chart -->
+          <div class="card" style="padding: 1.25rem;">
+            <h4 style="font-weight: 700; margin-bottom: 0.25rem; font-family: var(--font-heading);" data-i18n="chart_dest_revenue_title">إيرادات الوجهات السياحية المصرية ($)</h4>
+            <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 1rem;" data-i18n="chart_dest_revenue_subtitle">مقارنة الإيرادات المحققة في القاهرة، البحر الأحمر، الصعيد، وسيوة</p>
+            <div style="position: relative; height: 260px;">
+              <canvas id="destinationRevenueChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Bookings & Operations Split Doughnut Chart -->
+          <div class="card" style="padding: 1.25rem;">
+            <h4 style="font-weight: 700; margin-bottom: 0.25rem; font-family: var(--font-heading);" data-i18n="chart_bookings_split_title">توزيع العمليات التشغيلية (Hotels vs Tours)</h4>
+            <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 1rem;" data-i18n="chart_bookings_split_subtitle">نسبة حجوزات الفنادق مقابل الرحلات وحالات التأكيد والإلغاء</p>
+            <div style="position: relative; height: 260px;">
+              <canvas id="bookingsSplitChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin Navigation Tabs -->
+      <nav class="admin-tabs">
+        <button class="admin-tab active" data-tab="hotels" data-i18n="admin_tab_hotels">إدارة الفنادق</button>
+        <button class="admin-tab" data-tab="rooms" data-i18n="admin_tab_rooms">إدارة الغرف</button>
+        <button class="admin-tab" data-tab="tours" data-i18n="admin_tab_tours">إدارة الرحلات</button>
+        <button class="admin-tab" data-tab="bookings" data-i18n="admin_tab_bookings">حجوزات العملاء</button>
+        <button class="admin-tab" data-tab="payments" data-i18n="admin_tab_payments">مراجعة المدفوعات</button>
+        <button class="admin-tab" data-tab="promos" data-i18n="admin_tab_promos">أكواد الخصم</button>
+        <button class="admin-tab" data-tab="audit" data-i18n="admin_tab_audit">سجل الرقابة والتدقيق</button>
+        <button class="admin-tab" data-tab="users" data-i18n="admin_tab_users">العملاء والمستخدمين</button>
+      </nav>
+
+      <!-- Dynamic Tab Content Container -->
+      <section id="adminTabContent" class="card" style="padding: 1.5rem;">
+        <div style="text-align: center; padding: 2rem; color: var(--text-muted);" data-i18n="loading">
+          جاري تحميل بيانات الوحدة الإدارية...
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ======================================================= -->
+  <!-- MODAL: Generic Admin CRUD Dialog                       -->
+  <!-- ======================================================= -->
+  <div id="genericAdminModal" class="modal-backdrop">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title" id="genericModalTitle">إدارة العنصر</h3>
+        <button class="modal-close" onclick="document.getElementById('genericAdminModal').classList.remove('show')">&times;</button>
+      </div>
+      <div class="modal-body" id="genericModalBody">
+        <!-- Rendered dynamically by js/admin.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="js/mock-api.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
