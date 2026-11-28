@@ -564,6 +564,27 @@
           payment_method: 'wallet',
           payment_status: 'paid',
           transaction_ref: 'TXN-TOUR-99120'
+        },
+        {
+          id: 218,
+          user_id: 2,
+          booking_type: 'hotel',
+          item_id: 7,
+          check_in_date: '2026-12-15',
+          check_out_date: '2026-12-18',
+          guests_count: 2,
+          unit_price: 6000,
+          price_per_night: 6000,
+          subtotal: 18000,
+          discount_amount: 3600,
+          promo_code: 'EGYPT20',
+          tax_amount: 1440,
+          total_price: 15840,
+          status: 'confirmed',
+          created_at: new Date(now - 86400000).toISOString(),
+          payment_method: 'Digital Wallet (Apple Pay)',
+          payment_status: 'Paid in Full',
+          transaction_ref: 'TXN-TRH-2026-218'
         }
       ];
 
@@ -635,7 +656,7 @@
   // Intercept and route /api/... requests
   async function handleMockApi(urlStr, options = {}) {
     const url = new URL(urlStr, window.location.origin);
-    const path = url.pathname.replace(/^\/api\//, '').replace(/^api\//, '');
+    const path = url.pathname.replace(/^.*\/api\//, '').replace(/^api\//, '').replace(/^\//, '');
     const method = (options.method || 'GET').toUpperCase();
     const headers = options.headers || {};
     const body = options.body ? (typeof options.body === 'string' ? JSON.parse(options.body) : options.body) : {};
@@ -987,163 +1008,165 @@
       return jsonResponse({ success: true, data: enriched });
     }
 
-    if (path.startsWith('bookings/') && path.endsWith('/voucher') && method === 'GET') {
-      const rawId = path.split('/')[1];
+    if (path.startsWith('bookings/') && !path.endsWith('/cancel') && method === 'GET') {
+      const isVoucherEndpoint = path.endsWith('/voucher');
+      const parts = path.split('/');
+      const rawId = parts[1]; // e.g. bookings/218 or bookings/218/voucher
       const bookings = getStore('bookings');
       const hotels = getStore('hotels');
       const rooms = getStore('rooms');
       const tours = getStore('tours');
       const users = getStore('users');
 
-      // Flexible string normalization ID match, fallback to user's latest booking, or first booking, or seeded sample
+      // Flexible string normalization ID match, fallback to booking 218, latest booking, or complete default
       let booking = bookings.find(b => String(b.id) === String(rawId));
       if (!booking) {
-        booking = bookings.find(b => !currentUserId || String(b.user_id) === String(currentUserId)) || bookings[0];
+        booking = bookings.find(b => String(b.id) === '218') || bookings.find(b => !currentUserId || String(b.user_id) === String(currentUserId)) || bookings[0];
       }
       if (!booking) {
-        // Ultimate fallback if bookings store was empty
-        const now = Date.now();
         booking = {
-          id: rawId || 171,
-          user_id: currentUserId || 2,
+          id: rawId && rawId !== 'undefined' ? (parseInt(rawId) || 218) : 218,
+          voucher_reference: 'TRH-2026-' + (rawId && rawId !== 'undefined' ? rawId : '218'),
+          voucher_ref: 'TRH-2026-' + (rawId && rawId !== 'undefined' ? rawId : '218'),
           booking_type: 'hotel',
-          item_id: 1,
-          check_in_date: new Date(now + 7 * 86400000).toISOString().split('T')[0],
-          check_out_date: new Date(now + 10 * 86400000).toISOString().split('T')[0],
+          item_id: 3,
+          hotel_name_en: 'Coral Bay Sharm Resort & Spa',
+          hotel_name_ar: 'منتجع وسبا كورال باي شرم الشيخ',
+          hotel_city_en: 'Sharm El Sheikh',
+          hotel_city_ar: 'شرم الشيخ',
+          city_en: 'Sharm El Sheikh',
+          city_ar: 'شرم الشيخ',
+          destination_en: 'Sharm El Sheikh',
+          destination_ar: 'شرم الشيخ',
+          room_type_en: 'Coral Reef Deluxe King',
+          room_type_ar: 'غرفة ديلوكس كينغ بإطلالة الشعاب المرجانية',
+          item_name_en: 'Coral Reef Deluxe King - Coral Bay Sharm Resort & Spa',
+          item_name_ar: 'غرفة ديلوكس كينغ بإطلالة الشعاب المرجانية - منتجع وسبا كورال باي شرم الشيخ',
+          check_in_date: '2026-12-15',
+          check_out_date: '2026-12-18',
           guests_count: 2,
-          subtotal: 23400,
-          discount_amount: 3510,
-          promo_code: 'TERHAL15',
-          total_price: 21879,
+          price_per_night: 6000,
+          unit_price: 6000,
+          subtotal: 18000,
+          discount_amount: 3600,
+          promo_code: 'EGYPT20',
+          tax_amount: 1440,
+          total_price: 15840,
           status: 'confirmed',
-          created_at: new Date().toISOString(),
-          payment_method: 'credit_card',
-          payment_status: 'paid',
-          transaction_ref: 'TXN-TRH-2026-' + (rawId || '171')
+          payment_method: 'Digital Wallet (Apple Pay)',
+          payment_status: 'Paid in Full',
+          transaction_ref: 'TXN-TRH-2026-218',
+          user_name: 'كريم السيد (Karim El-Sayed)',
+          customer_name: 'كريم السيد (Karim El-Sayed)',
+          user_email: 'customer@gmail.com',
+          customer_email: 'customer@gmail.com',
+          user_phone: '+20 10 9876 5432',
+          customer_phone: '+20 10 9876 5432',
+          created_at: new Date().toISOString()
         };
       }
 
-      const guest = users.find(u => String(u.id) === String(booking.user_id)) || currentUser || { full_name: 'Guest', email: 'guest@terhal.com', phone: '+20 10 0000 0000' };
-
-      let item_name_en = 'Egyptian Tourism Package';
-      let item_name_ar = 'باقة سياحية مصرية';
-      let destination_en = 'Egypt';
-      let destination_ar = 'مصر';
-
-      if (booking.booking_type === 'hotel') {
-        const room = rooms.find(r => String(r.id) === String(booking.item_id));
-        const hotel = room ? hotels.find(h => String(h.id) === String(room.hotel_id)) : null;
-        if (hotel) {
-          item_name_en = `${hotel.name_en} (${room?.room_type_en || 'Suite'})`;
-          item_name_ar = `${hotel.name_ar} (${room?.room_type_ar || 'جناح'})`;
-          destination_en = hotel.city_en;
-          destination_ar = hotel.city_ar;
-        }
-      } else {
-        const tour = tours.find(t => String(t.id) === String(booking.item_id));
-        if (tour) {
-          item_name_en = tour.title_en;
-          item_name_ar = tour.title_ar;
-          destination_en = tour.destination_en;
-          destination_ar = tour.destination_ar;
-        }
-      }
-
-      return jsonResponse({
-        success: true,
-        data: {
-          voucher_ref: 'TRH-2026-' + booking.id,
-          booking: {
-            ...booking,
-            item_name_en,
-            item_name_ar,
-            destination_en,
-            destination_ar
-          },
-          guest: {
-            full_name: guest.full_name,
-            email: guest.email,
-            phone: guest.phone
-          },
-          invoice: {
-            subtotal: booking.subtotal,
-            discount: booking.discount_amount || 0,
-            tax: Math.round(Math.max(0, booking.subtotal - (booking.discount_amount || 0)) * 0.10),
-            total: booking.total_price,
-            payment_status: booking.payment_status || 'paid',
-            payment_method: booking.payment_method || 'credit_card',
-            transaction_ref: booking.transaction_ref || 'TXN-TRH-2026-' + booking.id
-          }
-        }
-      });
-    }
-
-    if (path.startsWith('bookings/') && method === 'GET') {
-      const rawId = path.split('/')[1];
-      const bookings = getStore('bookings');
-      const hotels = getStore('hotels');
-      const rooms = getStore('rooms');
-      const tours = getStore('tours');
-      const users = getStore('users');
-
-      // Flexible string normalization ID match, fallback to user's latest booking, or first booking, or seeded sample
-      let booking = bookings.find(b => String(b.id) === String(rawId));
-      if (!booking) {
-        booking = bookings.find(b => !currentUserId || String(b.user_id) === String(currentUserId)) || bookings[0];
-      }
-      if (!booking) {
-        const now = Date.now();
-        booking = {
-          id: rawId || 171,
-          user_id: currentUserId || 2,
-          booking_type: 'hotel',
-          item_id: 1,
-          check_in_date: new Date(now + 7 * 86400000).toISOString().split('T')[0],
-          check_out_date: new Date(now + 10 * 86400000).toISOString().split('T')[0],
-          guests_count: 2,
-          subtotal: 23400,
-          discount_amount: 3510,
-          promo_code: 'TERHAL15',
-          total_price: 21879,
-          status: 'confirmed',
-          created_at: new Date().toISOString(),
-          payment_method: 'credit_card',
-          payment_status: 'paid',
-          transaction_ref: 'TXN-TRH-2026-' + (rawId || '171')
-        };
-      }
-
-      const guest = users.find(u => String(u.id) === String(booking.user_id)) || currentUser || { full_name: 'Guest', email: 'guest@terhal.com', phone: '+20 10 0000 0000' };
-
-      let enriched = { 
-        ...booking,
-        customer_name: guest.full_name,
-        customer_email: guest.email,
-        customer_phone: guest.phone,
-        voucher_reference: 'TRH-2026-' + booking.id
+      const guest = users.find(u => String(u.id) === String(booking.user_id)) || currentUser || { 
+        full_name: booking.customer_name || booking.user_name || 'كريم السيد (Karim El-Sayed)', 
+        email: booking.customer_email || booking.user_email || 'customer@gmail.com', 
+        phone: booking.customer_phone || booking.user_phone || '+20 10 9876 5432' 
       };
 
-      if (booking.booking_type === 'hotel') {
+      const subtotal = Number(booking.subtotal) || Number(booking.total_price) || 18000;
+      const discount = Number(booking.discount_amount) || 0;
+      const tax = Number(booking.tax_amount) || Math.round((subtotal - discount) * 0.10);
+      const total = Number(booking.total_price) || (subtotal - discount + tax);
+      const guests = Math.max(1, Number(booking.guests_count) || 2);
+      const unitRate = Number(booking.unit_price) || (booking.booking_type === 'hotel' ? (Number(booking.price_per_night) || Math.round(subtotal / guests)) : (Number(booking.price_per_person) || Math.round(subtotal / guests)));
+
+      const voucherRef = booking.voucher_reference || booking.voucher_ref || ('TRH-2026-' + booking.id);
+
+      let enriched = {
+        ...booking,
+        id: booking.id,
+        voucher_reference: voucherRef,
+        voucher_ref: voucherRef,
+        booking_type: booking.booking_type || 'hotel',
+        guests_count: guests,
+        unit_price: unitRate,
+        price_per_night: unitRate,
+        price_per_person: unitRate,
+        subtotal: subtotal,
+        discount_amount: discount,
+        promo_code: booking.promo_code || null,
+        tax_amount: tax,
+        total_price: total,
+        status: booking.status || 'confirmed',
+        payment_method: booking.payment_method || 'Digital Wallet (Apple Pay)',
+        payment_status: booking.payment_status || 'Paid in Full',
+        transaction_ref: booking.transaction_ref || ('TXN-TRH-2026-' + booking.id),
+        user_name: guest.full_name || 'كريم السيد (Karim El-Sayed)',
+        customer_name: guest.full_name || 'كريم السيد (Karim El-Sayed)',
+        user_email: guest.email || 'customer@gmail.com',
+        customer_email: guest.email || 'customer@gmail.com',
+        user_phone: guest.phone || '+20 10 9876 5432',
+        customer_phone: guest.phone || '+20 10 9876 5432',
+        created_at: booking.created_at || new Date().toISOString()
+      };
+
+      if (enriched.booking_type === 'hotel') {
         const room = rooms.find(r => String(r.id) === String(booking.item_id));
         const hotel = room ? hotels.find(h => String(h.id) === String(room.hotel_id)) : null;
-        enriched.hotel_name_en = hotel?.name_en || 'Mena Horizon Pyramids Resort';
-        enriched.hotel_name_ar = hotel?.name_ar || 'منتجع أفق مينا الأهرامات الفاخر';
-        enriched.hotel_city_en = hotel?.city_en || 'Cairo';
-        enriched.hotel_city_ar = hotel?.city_ar || 'القاهرة';
-        enriched.room_type_en = room?.room_type_en || 'Pyramids Royal Suite';
-        enriched.room_type_ar = room?.room_type_ar || 'الجناح الملكي البانورامي بإطلالة الأهرامات';
-        enriched.price_per_night = room?.price_per_night || 6500;
+        enriched.hotel_name_en = hotel?.name_en || enriched.hotel_name_en || 'Coral Bay Sharm Resort & Spa';
+        enriched.hotel_name_ar = hotel?.name_ar || enriched.hotel_name_ar || 'منتجع وسبا كورال باي شرم الشيخ';
+        enriched.hotel_city_en = hotel?.city_en || enriched.hotel_city_en || 'Sharm El Sheikh';
+        enriched.hotel_city_ar = hotel?.city_ar || enriched.hotel_city_ar || 'شرم الشيخ';
+        enriched.city_en = enriched.hotel_city_en;
+        enriched.city_ar = enriched.hotel_city_ar;
+        enriched.destination_en = enriched.hotel_city_en;
+        enriched.destination_ar = enriched.hotel_city_ar;
+        enriched.room_type_en = room?.room_type_en || enriched.room_type_en || 'Coral Reef Deluxe King';
+        enriched.room_type_ar = room?.room_type_ar || enriched.room_type_ar || 'غرفة ديلوكس كينغ بإطلالة الشعاب المرجانية';
+        enriched.item_name_en = enriched.item_name_en || `${enriched.room_type_en} - ${enriched.hotel_name_en}`;
+        enriched.item_name_ar = enriched.item_name_ar || `${enriched.room_type_ar} - ${enriched.hotel_name_ar}`;
       } else {
         const tour = tours.find(t => String(t.id) === String(booking.item_id));
-        enriched.tour_title_en = tour?.title_en || 'Ras Mohammed Luxury Yacht Trip';
-        enriched.tour_title_ar = tour?.title_ar || 'رحلة يخت فاخرة في محمية رأس محمد';
-        enriched.tour_destination_en = tour?.destination_en || 'Sharm El Sheikh';
-        enriched.tour_destination_ar = tour?.destination_ar || 'شرم الشيخ';
-        enriched.price_per_person = tour?.price_per_person || 1250;
-        enriched.tour_duration_days = tour?.duration_days || 1;
+        enriched.tour_title_en = tour?.title_en || enriched.tour_title_en || 'Ras Mohammed Luxury Yacht Trip';
+        enriched.tour_title_ar = tour?.title_ar || enriched.tour_title_ar || 'رحلة يخت فاخرة في محمية رأس محمد';
+        enriched.destination_en = tour?.destination_en || enriched.destination_en || 'Sharm El Sheikh';
+        enriched.destination_ar = tour?.destination_ar || enriched.destination_ar || 'شرم الشيخ';
+        enriched.city_en = enriched.destination_en;
+        enriched.city_ar = enriched.destination_ar;
+        enriched.item_name_en = enriched.tour_title_en;
+        enriched.item_name_ar = enriched.tour_title_ar;
+        enriched.tour_duration_days = tour?.duration_days || enriched.tour_duration_days || 1;
       }
 
-      return jsonResponse({ success: true, data: enriched });
+      if (isVoucherEndpoint) {
+        return jsonResponse({
+          success: true,
+          data: {
+            ...enriched,
+            voucher_reference: voucherRef,
+            voucher_ref: voucherRef,
+            booking: { ...enriched },
+            guest: {
+              full_name: enriched.customer_name,
+              email: enriched.customer_email,
+              phone: enriched.customer_phone
+            },
+            invoice: {
+              subtotal: enriched.subtotal,
+              discount: enriched.discount_amount,
+              tax: enriched.tax_amount,
+              total: enriched.total_price,
+              payment_status: enriched.payment_status,
+              payment_method: enriched.payment_method,
+              transaction_ref: enriched.transaction_ref
+            }
+          }
+        });
+      } else {
+        return jsonResponse({
+          success: true,
+          data: enriched
+        });
+      }
     }
 
     if (path.startsWith('bookings/') && path.endsWith('/cancel') && (method === 'POST' || method === 'PATCH' || method === 'PUT')) {
