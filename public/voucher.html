@@ -144,6 +144,57 @@
       align-items: center;
     }
 
+    .invoice-table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 1.75rem;
+    }
+
+    @media (max-width: 768px) {
+      .voucher-main-content {
+        padding: 1.25rem 0.75rem;
+      }
+      .voucher-wrapper {
+        padding: 1.5rem 1rem;
+        border-radius: var(--radius-md);
+        margin: 0 auto;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .voucher-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      .voucher-header > div:last-child {
+        text-align: start !important;
+      }
+      .voucher-meta-grid {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+        padding: 1rem;
+      }
+      .totals-box {
+        width: 100%;
+        margin-inline-start: 0;
+      }
+      .verification-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+      }
+      .actions-bar {
+        flex-direction: column;
+        gap: 0.75rem;
+        width: 100%;
+      }
+      .actions-bar .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
     /* Print media optimization */
     @media print {
       body {
@@ -544,27 +595,29 @@
           </div>
 
           <!-- Item Description Table -->
-          <table class="invoice-table">
-            <thead>
-              <tr>
-                <th>${isAr ? 'البيان والتفاصيل' : 'Description'}</th>
-                <th>${isAr ? 'السعر الأساسي' : 'Unit Rate'}</th>
-                <th>${isAr ? 'الكمية / المدة' : 'Qty'}</th>
-                <th style="text-align: end;">${isAr ? 'الإجمالي' : 'Total'}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <strong style="color: #1A1F2C;">${itemName}</strong>
-                  <div style="font-size: 0.8rem; color: #64748B;">📍 ${destination}</div>
-                </td>
-                <td>${window.formatPrice(unitRate)}</td>
-                <td>${v.guests_count || 1} ${isAr ? 'أفراد' : 'guests'}</td>
-                <td style="text-align: end; font-weight: 700;">${window.formatPrice(subtotal, true)}</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="invoice-table-wrapper">
+            <table class="invoice-table">
+              <thead>
+                <tr>
+                  <th>${isAr ? 'البيان والتفاصيل' : 'Description'}</th>
+                  <th>${isAr ? 'السعر الأساسي' : 'Unit Rate'}</th>
+                  <th>${isAr ? 'الكمية / المدة' : 'Qty'}</th>
+                  <th style="text-align: end;">${isAr ? 'الإجمالي' : 'Total'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <strong style="color: #1A1F2C;">${itemName}</strong>
+                    <div style="font-size: 0.8rem; color: #64748B;">📍 ${destination}</div>
+                  </td>
+                  <td>${window.formatPrice(unitRate)}</td>
+                  <td>${v.guests_count || 1} ${isAr ? 'أفراد' : 'guests'}</td>
+                  <td style="text-align: end; font-weight: 700;">${window.formatPrice(subtotal, true)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
           <!-- Totals Breakdown with Promo Discount -->
           <div class="totals-box">

@@ -133,6 +133,61 @@
       } else {
         adminLink.classList.remove('active');
       }
+
+      // 3. Mobile drawer auth container inside #mainNav
+      let drawerAuth = mainNav.querySelector('.nav-drawer-auth');
+      if (!drawerAuth) {
+        drawerAuth = document.createElement('div');
+        drawerAuth.className = 'nav-drawer-auth';
+        mainNav.appendChild(drawerAuth);
+      }
+
+      const displayName = (user && (user.full_name === 'System Administrator' || user.email === 'admin@hotelvoyage.com' || user.email === 'admin@terhal.com'))
+        ? (lang === 'ar' ? 'مدير النظام' : 'System Administrator')
+        : ((user && user.full_name) || (lang === 'ar' ? 'المستخدم' : 'User'));
+      const adminBadgeText = lang === 'ar' ? 'مسؤول' : 'Admin';
+      const customerBadgeText = lang === 'ar' ? 'عميل' : 'Customer';
+
+      if (loggedIn) {
+        drawerAuth.innerHTML = `
+          <a href="dashboard.html" class="user-profile-chip" title="${displayName}" style="text-decoration:none;">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <span class="user-chip-icon">👤</span>
+              <span class="user-chip-name">${displayName}</span>
+            </div>
+            ${isAdminUser 
+              ? `<span class="badge badge-role-admin">${adminBadgeText}</span>` 
+              : `<span class="badge badge-role-customer">${customerBadgeText}</span>`}
+          </a>
+          <button class="nav-logout-btn drawer-logout-btn" title="${t('nav_logout')}">
+            <span>🚪</span>
+            <span data-i18n="nav_logout">${t('nav_logout')}</span>
+          </button>
+        `;
+        const drawerLogout = drawerAuth.querySelector('.drawer-logout-btn');
+        if (drawerLogout) {
+          drawerLogout.addEventListener('click', () => {
+            mainNav.classList.remove('show');
+            logout();
+          });
+        }
+      } else {
+        drawerAuth.innerHTML = `
+          <a href="login.html" class="btn btn-outline nav-auth-btn" data-i18n="nav_login">
+            <span>🔑</span> <span data-i18n="nav_login">${t('nav_login')}</span>
+          </a>
+          <a href="login.html?mode=register" class="btn btn-primary nav-auth-btn" data-i18n="nav_signup">
+            <span>✨</span> <span data-i18n="nav_signup">${t('nav_signup')}</span>
+          </a>
+        `;
+      }
+
+      // Close mobile drawer when clicking navigation links inside it
+      mainNav.querySelectorAll('.nav-link, .user-profile-chip, .nav-auth-btn').forEach(link => {
+        link.addEventListener('click', () => {
+          mainNav.classList.remove('show');
+        });
+      });
     }
 
     if (!navActions) return;
