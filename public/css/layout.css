@@ -58,6 +58,7 @@ body {
   display: flex;
   align-items: center;
   transition: all var(--transition-normal);
+  overflow: visible !important;
 }
 
 .navbar .container {
@@ -69,6 +70,8 @@ body {
   justify-content: space-between;
   gap: 1.25rem;
   width: 100%;
+  position: relative;
+  overflow: visible !important;
 }
 
 /* Font inheritance and universal box-sizing across navbar */
@@ -1136,10 +1139,13 @@ footer {
 @media (max-width: 900px) {
   .navbar {
     height: 70px;
+    overflow: visible !important;
   }
   .navbar .container {
     padding: 0 1rem;
     gap: 0.5rem;
+    position: relative;
+    overflow: visible !important;
   }
   /* On mobile/tablet top bar, ONLY Brand on start side and Lang + Theme + Hamburger on end side */
   .nav-actions #nav-auth-area,
@@ -1151,7 +1157,7 @@ footer {
   .nav-links {
     display: none;
     position: absolute;
-    top: 70px;
+    top: 100%;
     left: 0;
     right: 0;
     width: 100%;
@@ -1159,25 +1165,48 @@ footer {
     border-bottom: 1px solid var(--border-color);
     flex-direction: column;
     padding: 1.25rem 1rem;
-    gap: 0.65rem;
-    box-shadow: var(--shadow-lg);
-    z-index: 999;
+    gap: 0.75rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    z-index: 9999;
     max-height: calc(100vh - 70px);
     overflow-y: auto;
+    box-sizing: border-box;
   }
-  .nav-links.show {
+  .nav-links.show,
+  .nav-links.open,
+  .nav-links.active {
     display: flex !important;
+    animation: drawerSlideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes drawerSlideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
   .nav-link {
     width: 100%;
     justify-content: flex-start;
-    padding: 0.75rem 1rem;
+    padding: 0.85rem 1rem;
     height: auto;
     border-radius: var(--radius-md);
-    font-size: 0.95rem;
+    font-size: 1rem;
   }
   .mobile-toggle {
     display: inline-flex;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .mobile-toggle.open,
+  .mobile-toggle.active {
+    background-color: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary);
   }
 
   /* Drawer mobile auth actions */

@@ -62,7 +62,7 @@
         <!-- Dynamic User Actions (Login/Register or My Bookings/Logout) -->
         <div id="nav-auth-area" class="nav-auth-area nav-user-actions"></div>
 
-        <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Open Navigation Menu">
+        <button class="mobile-toggle mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu" aria-expanded="false">
           ☰
         </button>
       </div>
@@ -557,13 +557,6 @@
         setupTrendingPills();
         loadCatalog();
         loadDynamicTestimonials();
-
-        // Mobile Menu Toggle
-        const mobBtn = document.getElementById('mobileMenuBtn');
-        const nav = document.getElementById('mainNav');
-        if (mobBtn && nav) {
-          mobBtn.addEventListener('click', () => nav.classList.toggle('show'));
-        }
 
         // Nav Tours link jump
         const toursLink = document.getElementById('navToursLink');

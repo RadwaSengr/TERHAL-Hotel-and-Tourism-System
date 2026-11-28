@@ -166,8 +166,13 @@
         `;
         const drawerLogout = drawerAuth.querySelector('.drawer-logout-btn');
         if (drawerLogout) {
-          drawerLogout.addEventListener('click', () => {
-            mainNav.classList.remove('show');
+          drawerLogout.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (window.MobileNav) {
+              window.MobileNav.close();
+            } else {
+              mainNav.classList.remove('show', 'open', 'active');
+            }
             logout();
           });
         }
@@ -185,7 +190,11 @@
       // Close mobile drawer when clicking navigation links inside it
       mainNav.querySelectorAll('.nav-link, .user-profile-chip, .nav-auth-btn').forEach(link => {
         link.addEventListener('click', () => {
-          mainNav.classList.remove('show');
+          if (window.MobileNav) {
+            window.MobileNav.close();
+          } else {
+            mainNav.classList.remove('show', 'open', 'active');
+          }
         });
       });
     }
@@ -230,21 +239,6 @@
           </a>
         </div>
       `;
-    }
-
-    // Auto-wire mobile hamburger menu button across all pages
-    const mobBtn = document.getElementById('mobileMenuBtn');
-    if (mobBtn && mainNav && !mobBtn.dataset.wired) {
-      mobBtn.dataset.wired = 'true';
-      mobBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        mainNav.classList.toggle('show');
-      });
-      document.addEventListener('click', (e) => {
-        if (!mainNav.contains(e.target) && !mobBtn.contains(e.target)) {
-          mainNav.classList.remove('show');
-        }
-      });
     }
   }
 
