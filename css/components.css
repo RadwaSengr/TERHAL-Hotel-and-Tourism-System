@@ -4,6 +4,43 @@
  * Buttons, Cards, Modals, Form Controls, Tables, Badges, KPI Cards, and Calculator.
  */
 
+/* Lucide Icons Styling & RTL Alignment */
+.lucide, i[data-lucide], svg.lucide {
+  width: 1.15em;
+  height: 1.15em;
+  stroke-width: 2;
+  vertical-align: middle;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.lucide-sm {
+  width: 0.95em;
+  height: 0.95em;
+  stroke-width: 2;
+}
+
+.lucide-lg {
+  width: 1.5em;
+  height: 1.5em;
+  stroke-width: 2;
+}
+
+.lucide-gold, svg.lucide-gold {
+  color: var(--accent-gold);
+  stroke: var(--accent-gold);
+}
+
+.lucide-coral, svg.lucide-coral {
+  color: var(--primary);
+  stroke: var(--primary);
+}
+
+.lucide-teal, svg.lucide-teal {
+  color: var(--secondary);
+  stroke: var(--secondary);
+}
+
 /* Navigation Brand Logo */
 .brand-logo {
   display: inline-flex;

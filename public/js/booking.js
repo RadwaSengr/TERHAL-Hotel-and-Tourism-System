@@ -247,7 +247,10 @@
 
         feedback.style.display = 'block';
         feedback.style.color = 'var(--secondary)';
-        feedback.textContent = `✓ ${t('promo_applied_success') || 'تم تفعيل الخصم بنجاح'}: ${res.data.discount_percent}% off!`;
+        feedback.innerHTML = `<i data-lucide="check-circle-2" style="width:1em;height:1em;vertical-align:middle;margin-inline-end:0.25rem;"></i> ${t('promo_applied_success') || 'تم تفعيل الخصم بنجاح'}: ${res.data.discount_percent}% off!`;
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
         updatePriceBreakdown();
       }
     } catch (err) {

@@ -250,9 +250,9 @@
 
       <div class="nav-actions">
         <button class="btn btn-sm btn-secondary lang-toggle-btn" title="Toggle Language">English (EN)</button>
-        <button class="icon-btn theme-toggle-btn" aria-label="Toggle Theme">🌙</button>
+        <button class="icon-btn theme-toggle-btn" aria-label="Toggle Theme"><i data-lucide="moon"></i></button>
         <div id="nav-auth-area" class="nav-auth-area nav-user-actions"></div>
-        <button class="mobile-toggle mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu" aria-expanded="false">☰</button>
+        <button class="mobile-toggle mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu" aria-expanded="false"><i data-lucide="menu"></i></button>
       </div>
     </div>
   </header>
@@ -269,18 +269,19 @@
     <!-- Screen Actions Bar (hidden when printing) -->
     <div class="actions-bar" id="voucherActions" style="display: none;">
       <a href="dashboard.html" class="btn btn-secondary">
-        <span>⬅️</span> <span data-i18n="back_to_dashboard">العودة لحجوزاتي</span>
+        <span><i data-lucide="arrow-left" style="vertical-align:middle;"></i></span> <span data-i18n="back_to_dashboard">العودة لحجوزاتي</span>
       </a>
       <div style="display: flex; gap: 0.75rem;">
         <button class="btn btn-secondary lang-toggle-btn">English (EN)</button>
         <button class="btn btn-primary" onclick="window.print()">
-          <span>🖨️</span> <span>طباعة / حفظ كـ PDF (Print Invoice)</span>
+          <span><i data-lucide="printer" style="vertical-align:middle;"></i></span> <span>طباعة / حفظ كـ PDF (Print Invoice)</span>
         </button>
       </div>
     </div>
   </main>
 
   <!-- Scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
   <script src="js/mock-api.js"></script>
   <script src="js/theme.js"></script>
   <script src="js/i18n.js"></script>
@@ -300,7 +301,7 @@
           const isAr = (window.I18n ? window.I18n.get() : 'ar') === 'ar';
           document.getElementById('voucherContainer').innerHTML = `
             <div style="color:var(--danger); text-align:center; padding:3rem; font-weight:700;">
-              <div style="font-size:2.5rem; margin-bottom:1rem;">⚠️</div>
+              <div style="font-size:2.5rem; margin-bottom:1rem; display:flex; justify-content:center;"><i data-lucide="alert-triangle" style="width:2.5rem;height:2.5rem;"></i></div>
               <div style="font-size:1.15rem; margin-bottom:0.5rem;">
                 ${isAr ? 'معرف الحجز مفقود في الرابط (Booking ID missing in URL).' : 'Booking ID parameter is missing in URL.'}
               </div>
@@ -385,7 +386,7 @@
           console.error('Voucher loading error:', err);
           container.innerHTML = `
             <div style="color:var(--danger); text-align:center; padding:3rem; font-weight:700;">
-              <div style="font-size:2.5rem; margin-bottom:1rem;">⚠️</div>
+              <div style="font-size:2.5rem; margin-bottom:1rem; display:flex; justify-content:center;"><i data-lucide="alert-triangle" style="width:2.5rem;height:2.5rem;"></i></div>
               <div style="font-size:1.2rem; margin-bottom:0.6rem;">
                 ${err.message || (isAr ? 'فشل تحميل بيانات السند والفاتورة.' : 'Failed to retrieve reservation voucher.')}
               </div>
@@ -434,20 +435,20 @@
         // Payment method display
         const rawMethod = (v.payment_method || 'cash').toLowerCase();
         let methodLabel = isAr ? 'دفع إلكتروني معتمد' : 'Online Payment';
-        let methodIcon = '💳';
+        let methodIcon = '<i data-lucide="credit-card" class="lucide-sm"></i>';
 
         if (rawMethod === 'credit_card' || rawMethod === 'card' || rawMethod === 'visa' || rawMethod === 'mastercard') {
           methodLabel = isAr ? 'بطاقة ائتمان / ميزة' : 'Credit / Debit Card';
-          methodIcon = '💳';
+          methodIcon = '<i data-lucide="credit-card" class="lucide-sm"></i>';
         } else if (rawMethod === 'apple_pay' || rawMethod === 'wallet' || rawMethod === 'digital_wallet') {
           methodLabel = isAr ? 'محفظة رقمية (Apple Pay)' : 'Digital Wallet (Apple Pay)';
-          methodIcon = '📱';
+          methodIcon = '<i data-lucide="smartphone" class="lucide-sm"></i>';
         } else if (rawMethod === 'paypal') {
           methodLabel = 'PayPal';
-          methodIcon = '🅿️';
+          methodIcon = '<i data-lucide="wallet" class="lucide-sm"></i>';
         } else if (rawMethod === 'cash' || rawMethod === 'cash_on_arrival') {
           methodLabel = isAr ? 'الدفع نقداً عند الوصول' : 'Cash upon Arrival';
-          methodIcon = '💵';
+          methodIcon = '<i data-lucide="banknote" class="lucide-sm"></i>';
         }
 
         // Payment status display
@@ -563,7 +564,7 @@
             </div>
             <div class="meta-item">
               <label>${isAr ? 'الوجهة / المدينة' : 'Destination'}</label>
-              <value>📍 ${destination}</value>
+              <value><i data-lucide="map-pin" class="lucide-sm"></i> ${destination}</value>
             </div>
             <div class="meta-item">
               <label>${isAr ? 'نوع الحجز' : 'Reservation Type'}</label>
@@ -571,15 +572,15 @@
             </div>
             <div class="meta-item">
               <label>${isAr ? 'تاريخ الوصول / البدء' : 'Check-in / Start Date'}</label>
-              <value>📅 ${v.check_in_date || '—'}</value>
+              <value><i data-lucide="calendar" class="lucide-sm"></i> ${v.check_in_date || '—'}</value>
             </div>
             <div class="meta-item">
               <label>${isHotel ? (isAr ? 'تاريخ المغادرة' : 'Check-out Date') : (isAr ? 'تاريخ نهاية الرحلة' : 'Tour End Date')}</label>
-              <value>${v.check_out_date ? `📅 ${v.check_out_date}` : (isHotel ? '—' : `📅 ${v.check_in_date || '—'}`)} ${!isHotel && v.tour_duration_days ? `(${v.tour_duration_days} ${isAr ? 'أيام' : 'Days'})` : ''}</value>
+              <value>${v.check_out_date ? `<i data-lucide="calendar" class="lucide-sm"></i> ${v.check_out_date}` : (isHotel ? '—' : `<i data-lucide="calendar" class="lucide-sm"></i> ${v.check_in_date || '—'}`)} ${!isHotel && v.tour_duration_days ? `(${v.tour_duration_days} ${isAr ? 'أيام' : 'Days'})` : ''}</value>
             </div>
             <div class="meta-item">
               <label>${isAr ? 'عدد النزلاء / المسافرين' : 'Guests Count'}</label>
-              <value>👥 ${v.guests_count || 1} ${isAr ? 'أفراد' : 'Guests'}</value>
+              <value><i data-lucide="users" class="lucide-sm"></i> ${v.guests_count || 1} ${isAr ? 'أفراد' : 'Guests'}</value>
             </div>
             <div class="meta-item">
               <label>${isAr ? 'طريقة وحالة الدفع' : 'Payment Method & Status'}</label>
@@ -609,7 +610,7 @@
                 <tr>
                   <td>
                     <strong style="color: #1A1F2C;">${itemName}</strong>
-                    <div style="font-size: 0.8rem; color: #64748B;">📍 ${destination}</div>
+                    <div style="font-size: 0.8rem; color: #64748B; display: flex; align-items: center; gap: 0.25rem;"><i data-lucide="map-pin" class="lucide-sm"></i> ${destination}</div>
                   </td>
                   <td>${window.formatPrice(unitRate)}</td>
                   <td>${v.guests_count || 1} ${isAr ? 'أفراد' : 'guests'}</td>
@@ -640,16 +641,16 @@
               <span>${window.formatPrice(grandTotal, true)}</span>
             </div>
             ${isPaid ? `
-              <div style="font-size: 0.8rem; color: #00A896; text-align: end; font-weight: 700; margin-top: 0.35rem;">
-                ✓ ${isAr ? 'تم سداد المبلغ بالكامل إلكترونياً' : 'Payment Settled in Full'} (${methodLabel})
+              <div style="font-size: 0.8rem; color: #00A896; text-align: end; font-weight: 700; margin-top: 0.35rem; display: flex; align-items: center; justify-content: flex-end; gap: 0.3rem;">
+                <i data-lucide="check-circle-2" class="lucide-sm"></i> ${isAr ? 'تم سداد المبلغ بالكامل إلكترونياً' : 'Payment Settled in Full'} (${methodLabel})
               </div>
             ` : (isCash ? `
-              <div style="font-size: 0.8rem; color: #D97706; text-align: end; font-weight: 700; margin-top: 0.35rem;">
-                💵 ${isAr ? 'الدفع نقداً عند الوصول لمكتب الاستقبال بالفندق' : 'Pay in Cash at Front Desk upon Arrival'}
+              <div style="font-size: 0.8rem; color: #D97706; text-align: end; font-weight: 700; margin-top: 0.35rem; display: flex; align-items: center; justify-content: flex-end; gap: 0.3rem;">
+                <i data-lucide="banknote" class="lucide-sm"></i> ${isAr ? 'الدفع نقداً عند الوصول لمكتب الاستقبال بالفندق' : 'Pay in Cash at Front Desk upon Arrival'}
               </div>
             ` : `
-              <div style="font-size: 0.8rem; color: #EF4444; text-align: end; font-weight: 700; margin-top: 0.35rem;">
-                ⏳ ${isAr ? 'الحجز مسجل وبانتظار استكمال السداد' : 'Reservation recorded; payment pending'}
+              <div style="font-size: 0.8rem; color: #EF4444; text-align: end; font-weight: 700; margin-top: 0.35rem; display: flex; align-items: center; justify-content: flex-end; gap: 0.3rem;">
+                <i data-lucide="clock" class="lucide-sm"></i> ${isAr ? 'الحجز مسجل وبانتظار استكمال السداد' : 'Reservation recorded; payment pending'}
               </div>
             `)}
           </div>
@@ -677,6 +678,11 @@
             </div>
           </div>
         `;
+
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
       }
     })();
   </script>

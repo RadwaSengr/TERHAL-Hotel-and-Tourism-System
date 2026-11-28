@@ -621,10 +621,17 @@
     const toast = document.createElement('div');
     toast.className = `toast toast-${type}`;
 
-    const icon = type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ';
-    toast.innerHTML = `<span style="font-weight: bold; font-size: 1.1rem;">${icon}</span> <span>${message}</span>`;
+    const iconHtml = type === 'success' 
+      ? '<i data-lucide="check-circle-2" style="color:var(--success);"></i>' 
+      : type === 'error' 
+        ? '<i data-lucide="alert-circle" style="color:var(--danger);"></i>' 
+        : '<i data-lucide="info" style="color:var(--primary);"></i>';
+    toast.innerHTML = `<span style="display:inline-flex; align-items:center;">${iconHtml}</span> <span>${message}</span>`;
 
     container.appendChild(toast);
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
 
     setTimeout(() => {
       toast.style.opacity = '0';

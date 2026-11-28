@@ -51,9 +51,9 @@
 
       <div class="nav-actions">
         <button class="btn btn-sm btn-secondary lang-toggle-btn" title="Toggle Language">English (EN)</button>
-        <button class="icon-btn theme-toggle-btn" aria-label="Toggle Theme">🌙</button>
+        <button class="icon-btn theme-toggle-btn" aria-label="Toggle Theme"><i data-lucide="moon"></i></button>
         <div id="nav-auth-area" class="nav-auth-area nav-user-actions"></div>
-        <button class="mobile-toggle mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu" aria-expanded="false">☰</button>
+        <button class="mobile-toggle mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu" aria-expanded="false"><i data-lucide="menu"></i></button>
       </div>
     </div>
   </header>
@@ -76,7 +76,7 @@
       <section class="kpi-grid">
         <!-- 1. Total Revenue -->
         <div class="kpi-card">
-          <div class="kpi-icon coral">💰</div>
+          <div class="kpi-icon coral"><i data-lucide="wallet" class="lucide-lg"></i></div>
           <div class="kpi-content">
             <div class="kpi-value" id="kpiRevenue">0 EGP</div>
             <div class="kpi-label" data-i18n="kpi_revenue">إجمالي الإيرادات</div>
@@ -85,7 +85,7 @@
 
         <!-- 2. Active Bookings -->
         <div class="kpi-card">
-          <div class="kpi-icon teal">📅</div>
+          <div class="kpi-icon teal"><i data-lucide="calendar" class="lucide-lg"></i></div>
           <div class="kpi-content">
             <div class="kpi-value" id="kpiActiveBookings">0</div>
             <div class="kpi-label" data-i18n="kpi_active_bookings">الحجوزات النشطة</div>
@@ -94,7 +94,7 @@
 
         <!-- 3. Registered Customers -->
         <div class="kpi-card">
-          <div class="kpi-icon gold">👥</div>
+          <div class="kpi-icon gold"><i data-lucide="users" class="lucide-lg"></i></div>
           <div class="kpi-content">
             <div class="kpi-value" id="kpiCustomers">0</div>
             <div class="kpi-label" data-i18n="kpi_total_customers">العملاء المسجلين</div>
@@ -103,7 +103,7 @@
 
         <!-- 4. Available Rooms -->
         <div class="kpi-card">
-          <div class="kpi-icon navy">🛏️</div>
+          <div class="kpi-icon navy"><i data-lucide="building-2" class="lucide-lg"></i></div>
           <div class="kpi-content">
             <div class="kpi-value" id="kpiAvailableRooms">0 / 0</div>
             <div class="kpi-label" data-i18n="kpi_available_rooms">الغرف الشاغرة</div>
@@ -119,7 +119,7 @@
             <p style="font-size: 0.8125rem; color: var(--text-muted);" data-i18n="bi_analytics_subtitle">مؤشرات الإيرادات حسب الوجهات المصرية وتوزيع الحجوزات ونسب الإشغال</p>
           </div>
           <button id="refreshBiBtn" class="btn btn-outline btn-sm" style="display: inline-flex; align-items: center; gap: 0.35rem;">
-            <span>🔄</span> <span data-i18n="refresh_bi_btn">تحديث الرسوم البيانية</span>
+            <span><i data-lucide="refresh-cw"></i></span> <span data-i18n="refresh_bi_btn">تحديث الرسوم البيانية</span>
           </button>
         </div>
 
@@ -182,6 +182,7 @@
   </div>
 
   <!-- Core Scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
   <script src="js/mock-api.js"></script>
   <script src="js/theme.js"></script>
   <script src="js/i18n.js"></script>

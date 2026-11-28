@@ -21,10 +21,15 @@
 
     // Update all theme toggle buttons across the page
     document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
-      btn.innerHTML = theme === 'dark' ? '☀️' : '🌙';
+      btn.innerHTML = theme === 'dark' 
+        ? '<i data-lucide="sun"></i>' 
+        : '<i data-lucide="moon"></i>';
       btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode');
       btn.setAttribute('title', theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode');
     });
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
   }
 
   function toggleTheme() {
@@ -45,7 +50,10 @@
     if (btn) {
       btn.setAttribute('aria-expanded', 'true');
       btn.classList.add('open', 'active');
-      btn.textContent = '✕';
+      btn.innerHTML = '<i data-lucide="x"></i>';
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
     }
   }
 
@@ -56,7 +64,10 @@
     if (btn) {
       btn.setAttribute('aria-expanded', 'false');
       btn.classList.remove('open', 'active');
-      btn.textContent = '☰';
+      btn.innerHTML = '<i data-lucide="menu"></i>';
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
     }
   }
 

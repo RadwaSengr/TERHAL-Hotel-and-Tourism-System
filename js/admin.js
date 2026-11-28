@@ -52,6 +52,16 @@
     });
   }
 
+  // Hook to recreate icons whenever DOM updates in admin panel
+  const originalLoadTabContent = loadTabContent;
+  loadTabContent = async function(...args) {
+    const res = await originalLoadTabContent.apply(this, args);
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+    return res;
+  };
+
   /**
    * Load real-time KPI Metrics
    */
@@ -269,7 +279,7 @@
                 </div>
               </td>
               <td>${getLoc(h, 'city')}</td>
-              <td>⭐ ${h.rating}</td>
+              <td><i data-lucide="star" class="lucide-gold" style="width:0.95em;height:0.95em;fill:currentColor;"></i> ${h.rating}</td>
               <td>${h.available_rooms_count || 0} / ${h.total_rooms || 0}</td>
               <td>
                 <div style="display: flex; gap: 0.35rem;">
@@ -1007,7 +1017,7 @@
             <p style="font-size: 0.8125rem; color: var(--text-muted);">إنشاء وتفعيل أكواد الخصم لحملات التسويق مع تتبع الوفورات الممنوحة للعملاء</p>
           </div>
           <button id="addPromoBtn" class="btn btn-primary btn-sm">
-            <span>➕</span> ${t('btn_add_promo') || 'إضافة كود خصم جديد'}
+            <span><i data-lucide="plus"></i></span> ${t('btn_add_promo') || 'إضافة كود خصم جديد'}
           </button>
         </div>
         <div class="table-responsive">
@@ -1204,7 +1214,7 @@
             <p style="font-size: 0.8125rem; color: var(--text-muted);">سجل غير قابل للتعديل يوثق كافة العمليات الحساسة وتعديلات الأسعار والإلغاءات</p>
           </div>
           <button id="refreshAuditBtn" class="btn btn-outline btn-sm" style="display: inline-flex; align-items: center; gap: 0.35rem;">
-            <span>🔄</span> تحديث السجل
+            <span><i data-lucide="refresh-cw"></i></span> تحديث السجل
           </button>
         </div>
         <div class="table-responsive">

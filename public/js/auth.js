@@ -152,7 +152,7 @@
         drawerAuth.innerHTML = `
           <a href="dashboard.html" class="user-profile-chip" title="${displayName}" style="text-decoration:none;">
             <div style="display: flex; align-items: center; gap: 0.5rem;">
-              <span class="user-chip-icon">👤</span>
+              <span class="user-chip-icon"><i data-lucide="user"></i></span>
               <span class="user-chip-name">${displayName}</span>
             </div>
             ${isAdminUser 
@@ -160,7 +160,7 @@
               : `<span class="badge badge-role-customer">${customerBadgeText}</span>`}
           </a>
           <button class="nav-logout-btn drawer-logout-btn" title="${t('nav_logout')}">
-            <span>🚪</span>
+            <span><i data-lucide="log-out"></i></span>
             <span data-i18n="nav_logout">${t('nav_logout')}</span>
           </button>
         `;
@@ -179,10 +179,10 @@
       } else {
         drawerAuth.innerHTML = `
           <a href="login.html" class="btn btn-outline nav-auth-btn" data-i18n="nav_login">
-            <span>🔑</span> <span data-i18n="nav_login">${t('nav_login')}</span>
+            <span><i data-lucide="key"></i></span> <span data-i18n="nav_login">${t('nav_login')}</span>
           </a>
           <a href="login.html?mode=register" class="btn btn-primary nav-auth-btn" data-i18n="nav_signup">
-            <span>✨</span> <span data-i18n="nav_signup">${t('nav_signup')}</span>
+            <span><i data-lucide="sparkles"></i></span> <span data-i18n="nav_signup">${t('nav_signup')}</span>
           </a>
         `;
       }
@@ -211,14 +211,14 @@
       navActions.innerHTML = `
         <div style="display: flex; align-items: center; gap: 0.65rem; white-space: nowrap;">
           <a href="dashboard.html" class="user-profile-chip" title="${displayName}">
-            <span class="user-chip-icon">👤</span>
+            <span class="user-chip-icon"><i data-lucide="user"></i></span>
             <span class="user-chip-name">${displayName}</span>
             ${isAdminUser 
               ? `<span class="badge badge-role-admin">${adminBadgeText}</span>` 
               : `<span class="badge badge-role-customer">${customerBadgeText}</span>`}
           </a>
           <button id="navLogoutBtn" class="nav-logout-btn" title="${t('nav_logout')}">
-            <span>🚪</span>
+            <span><i data-lucide="log-out"></i></span>
             <span data-i18n="nav_logout">${t('nav_logout')}</span>
           </button>
         </div>
@@ -232,13 +232,16 @@
       navActions.innerHTML = `
         <div style="display: flex; align-items: center; gap: 0.65rem; white-space: nowrap;">
           <a href="login.html" class="btn btn-sm btn-outline nav-auth-btn" data-i18n="nav_login">
-            <span>🔑</span> <span data-i18n="nav_login">${t('nav_login')}</span>
+            <span><i data-lucide="key"></i></span> <span data-i18n="nav_login">${t('nav_login')}</span>
           </a>
           <a href="login.html?mode=register" class="btn btn-sm btn-primary nav-auth-btn" data-i18n="nav_signup">
-            <span>✨</span> <span data-i18n="nav_signup">${t('nav_signup')}</span>
+            <span><i data-lucide="sparkles"></i></span> <span data-i18n="nav_signup">${t('nav_signup')}</span>
           </a>
         </div>
       `;
+    // Create icons after rendering auth nav
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
     }
   }
 

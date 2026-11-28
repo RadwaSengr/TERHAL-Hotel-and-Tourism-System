@@ -26,7 +26,7 @@
       welcome_user: 'Welcome',
 
       // Hero Section
-      hero_badge: '🇪🇬 Authentic Egypt Hospitality & Expeditions',
+      hero_badge: 'Authentic Egypt Hospitality & Expeditions',
       hero_title: 'Explore Egypt: Timeless Wonders & Red Sea Escapes',
       hero_subtitle: 'Handpicked luxury Nile-front hotels, Pyramids-view suites, Red Sea diving resorts, and curated historical expeditions.',
       tab_hotels: 'Hotels & Nile Resorts',
@@ -225,8 +225,8 @@
       check_out_date_short: 'Check-out Date',
       tour_date_short: 'Tour Date',
       travelers_count_label: 'Travelers',
-      search_stays_cta: '🔍 Search Stays',
-      search_tours_cta: '🔍 Search Tours',
+      search_stays_cta: 'Search Stays',
+      search_tours_cta: 'Search Tours',
       search_cta_now: 'Search',
       more_filters_btn: 'More Filters',
       reset_filters_btn: 'Reset',
@@ -241,9 +241,9 @@
 
       // Pure Localized Select Options
       rating_all: 'All Ratings',
-      rating_45: '4.5+ ★ Luxury',
-      rating_40: '4.0+ ★ Exceptional',
-      rating_35: '3.5+ ★ Great',
+      rating_45: '4.5+ Luxury',
+      rating_40: '4.0+ Exceptional',
+      rating_35: '3.5+ Great',
       dest_all_select: 'All Egypt (All Destinations)',
       dest_cairo_select: 'Cairo & Giza',
       dest_sharm_select: 'Sharm El Sheikh',
@@ -259,7 +259,7 @@
       seats_sold_out: 'Sold Out',
 
       // Testimonials Section
-      testimonials_title: '💬 What Our Guests Say',
+      testimonials_title: 'What Our Guests Say',
       testimonials_subtitle: 'Genuine feedback from travelers who explored Egypt through Terhal',
       testimonial_1_quote: '"The Mena House pyramid view suite was breathtaking. Check-in was seamless, and the concierge arranged our desert sunset tour flawlessly."',
       testimonial_1_name: 'Ahmed Mansour',
@@ -272,7 +272,7 @@
       testimonial_3_stay: 'Siwa Oasis & Salt Lakes • Safari Experience',
 
       // Value Proposition Section
-      why_choose_title: '✨ Why Travelers Choose Terhal',
+      why_choose_title: 'Why Travelers Choose Terhal',
       why_choose_subtitle: 'Enterprise reliability, curated local authenticity, and traveler-first guarantees',
       feature_1_title: 'Enterprise Data Security',
       feature_1_desc: 'Every transaction is protected by 256-bit SSL encryption, PCI-DSS payment compliance, and strict role-based access control.',
@@ -300,7 +300,7 @@
       welcome_user: 'مرحباً',
 
       // Hero Section
-      hero_badge: '🇪🇬 روائع الضيافة والاستكشاف في مصر',
+      hero_badge: 'روائع الضيافة والاستكشاف في مصر',
       hero_title: 'اكتشف سحر مصر: روائع الحضارة وشواطئ البحر الأحمر',
       hero_subtitle: 'فنادق ومنتجعات نيلية وساحلية فاخرة، وأجنحة مطلة على الأهرامات، ورحلات غوص وسفاري استثنائية في أرجاء مصر.',
       tab_hotels: 'الفنادق والمنتجعات النيلية',
@@ -499,8 +499,8 @@
       check_out_date_short: 'تاريخ المغادرة',
       tour_date_short: 'تاريخ الرحلة',
       travelers_count_label: 'عدد المسافرين',
-      search_stays_cta: '🔍 ابحث عن إقامة',
-      search_tours_cta: '🔍 ابحث عن رحلة',
+      search_stays_cta: 'ابحث عن إقامة',
+      search_tours_cta: 'ابحث عن رحلة',
       search_cta_now: 'ابحث الآن',
       more_filters_btn: 'فلاتر متقدمة',
       reset_filters_btn: 'إعادة ضبط',
@@ -515,9 +515,9 @@
 
       // Pure Localized Select Options
       rating_all: 'جميع التقييمات',
-      rating_45: '4.5+ ★ فائق الفخامة',
-      rating_40: '4.0+ ★ استثنائي',
-      rating_35: '3.5+ ★ رائع جداً',
+      rating_45: '4.5+ فائق الفخامة',
+      rating_40: '4.0+ استثنائي',
+      rating_35: '3.5+ رائع جداً',
       dest_all_select: 'كل مصر (جميع الوجهات)',
       dest_cairo_select: 'القاهرة والجيزة',
       dest_sharm_select: 'شرم الشيخ',
@@ -533,7 +533,7 @@
       seats_sold_out: 'اكتملت المقاعد',
 
       // Testimonials Section
-      testimonials_title: '💬 ماذا يقول ضيوفنا',
+      testimonials_title: 'ماذا يقول ضيوفنا',
       testimonials_subtitle: 'آراء حقيقية وموثقة من مسافرين عاشوا سحر مصر مع ترحال',
       testimonial_1_quote: '"الإقامة في جناح مينا هاوس المطل على الأهرامات كانت خيالية. إنهاء إجراءات الحجز كان سريعاً وفورياً، وترتيب جولة الغروب كان في قمة الاحترافية."',
       testimonial_1_name: 'أحمد منصور',
@@ -546,7 +546,7 @@
       testimonial_3_stay: 'سفاري واحة سيوة والبحيرات • تجربة استكشافية',
 
       // Value Proposition Section
-      why_choose_title: '✨ لماذا يختار المسافرون ترحال',
+      why_choose_title: 'لماذا يختار المسافرون ترحال',
       why_choose_subtitle: 'موثوقية مؤسسية، أصالة مصرية مختارة، وضمانات حقيقية للمسافرين',
       feature_1_title: 'أمان بيانات مؤسسي فائق',
       feature_1_desc: 'حماية كاملة لكافة العمليات بتشفير 256-bit SSL، وتوافق تام مع معايير الدفع الآمن PCI-DSS وصلاحيات دخول مشددة.',

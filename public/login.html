@@ -49,9 +49,9 @@
 
       <div class="nav-actions">
         <button class="btn btn-sm btn-secondary lang-toggle-btn" title="Toggle Language">English (EN)</button>
-        <button class="icon-btn theme-toggle-btn" aria-label="Toggle Theme">🌙</button>
+        <button class="icon-btn theme-toggle-btn" aria-label="Toggle Theme"><i data-lucide="moon"></i></button>
         <div id="nav-auth-area" class="nav-auth-area nav-user-actions"></div>
-        <button class="mobile-toggle mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu" aria-expanded="false">☰</button>
+        <button class="mobile-toggle mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu" aria-expanded="false"><i data-lucide="menu"></i></button>
       </div>
     </div>
   </header>
@@ -123,11 +123,11 @@
             بيانات حسابات تجريبية سريعة
           </div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem;">
-            <button type="button" id="demoAdminBtn" class="btn btn-secondary btn-sm" style="font-size: 0.8rem;">
-              🔑 حساب المدير (Admin)
+            <button type="button" id="demoAdminBtn" class="btn btn-secondary btn-sm" style="font-size: 0.8rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;">
+              <i data-lucide="shield-check" class="lucide-sm"></i> حساب المدير (Admin)
             </button>
-            <button type="button" id="demoCustomerBtn" class="btn btn-secondary btn-sm" style="font-size: 0.8rem;">
-              👤 حساب عميل (Customer)
+            <button type="button" id="demoCustomerBtn" class="btn btn-secondary btn-sm" style="font-size: 0.8rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;">
+              <i data-lucide="user" class="lucide-sm"></i> حساب عميل (Customer)
             </button>
           </div>
         </div>
@@ -138,6 +138,7 @@
   </main>
 
   <!-- Core Scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
   <script src="js/mock-api.js"></script>
   <script src="js/theme.js"></script>
   <script src="js/i18n.js"></script>
@@ -257,6 +258,10 @@
           btn.textContent = window.I18n.t('auth_signup_btn');
         }
       };
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
     })();
   </script>
 </body>

@@ -49,9 +49,9 @@
 
       <div class="nav-actions">
         <button class="btn btn-sm btn-secondary lang-toggle-btn" title="Toggle Language">English (EN)</button>
-        <button class="icon-btn theme-toggle-btn" aria-label="Toggle Theme">🌙</button>
+        <button class="icon-btn theme-toggle-btn" aria-label="Toggle Theme"><i data-lucide="moon"></i></button>
         <div id="nav-auth-area" class="nav-auth-area nav-user-actions"></div>
-        <button class="mobile-toggle mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu" aria-expanded="false">☰</button>
+        <button class="mobile-toggle mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu" aria-expanded="false"><i data-lucide="menu"></i></button>
       </div>
     </div>
   </header>
@@ -78,7 +78,7 @@
           <div class="card" style="padding: 1.5rem; position: sticky; top: 96px;">
             <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem;">
               <div style="width: 54px; height: 54px; border-radius: var(--radius-full); background: linear-gradient(135deg, var(--primary), #FF856A); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; box-shadow: 0 4px 10px rgba(255, 90, 54, 0.3);">
-                👤
+                <i data-lucide="user" class="lucide-lg"></i>
               </div>
               <div>
                 <h3 id="profileName" style="font-weight: 800; line-height: 1.2; font-family: var(--font-heading);">جاري التحميل...</h3>
@@ -102,7 +102,7 @@
             </div>
 
             <div class="policy-callout" style="margin-top: 1.5rem;">
-              <span>🛡️</span>
+              <span><i data-lucide="shield-check" class="lucide-teal"></i></span>
               <div style="font-size: 0.8rem;" data-i18n="cancellation_policy_notice">
                 سياسة الإلغاء المجاني قبل 48 ساعة: يمكنك إلغاء الحجز واسترداد المبلغ بالكامل حتى 48 ساعة قبل موعد تسجيل الوصول.
               </div>
@@ -110,7 +110,7 @@
 
             <div style="margin-top: 1.5rem;">
               <a href="index.html" class="btn btn-primary btn-block">
-                <span>➕ حجز إقامة أو رحلة جديدة</span>
+                <span><i data-lucide="plus-circle"></i> حجز إقامة أو رحلة جديدة</span>
               </a>
             </div>
           </div>
@@ -139,7 +139,7 @@
       </div>
       <div class="modal-body">
         <div style="display: flex; align-items: center; gap: 1rem;">
-          <div style="font-size: 2.25rem; color: var(--warning);">⚠️</div>
+          <div style="font-size: 2.25rem; color: var(--warning); display: flex; align-items: center;"><i data-lucide="alert-triangle" style="width: 2.25rem; height: 2.25rem;"></i></div>
           <div>
             <p id="cancelModalDetails" style="font-weight: 700; margin-bottom: 0.25rem; font-family: var(--font-heading);"></p>
             <p id="cancelModalPolicyNote" style="font-size: 0.875rem; color: var(--text-secondary);"></p>
@@ -155,6 +155,7 @@
   </div>
 
   <!-- Core Scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
   <script src="js/mock-api.js"></script>
   <script src="js/theme.js"></script>
   <script src="js/i18n.js"></script>
@@ -208,7 +209,7 @@
         if (bookingsCache.length === 0) {
           listEl.innerHTML = `
             <div class="card" style="padding: 3rem; text-align: center;">
-              <div style="font-size: 3rem; margin-bottom: 1rem;">🏖️</div>
+              <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--secondary); display: flex; justify-content: center;"><i data-lucide="compass" style="width: 3.5rem; height: 3.5rem;"></i></div>
               <h3 style="font-weight: 700; margin-bottom: 0.5rem; font-family: var(--font-heading);">لا توجد حجوزات مسجلة حتى الآن</h3>
               <p style="color: var(--text-secondary); max-width: 480px; margin: 0 auto 1.5rem;" data-i18n="no_bookings_found">
                 ${t('no_bookings_found')}
@@ -244,7 +245,7 @@
                         ${isHotel ? t('booking_type_hotel') : t('booking_type_tour')}
                       </span>
                       <h3 style="font-weight: 800; font-size: 1.2rem; color: var(--text-primary); font-family: var(--font-heading);">${title}</h3>
-                      <div style="font-size: 0.8125rem; color: var(--secondary); font-weight: 600;">📍 ${sub}</div>
+                      <div style="font-size: 0.8125rem; color: var(--secondary); font-weight: 600; display: flex; align-items: center; gap: 0.25rem;"><i data-lucide="map-pin" class="lucide-sm"></i> ${sub}</div>
                     </div>
                     <div style="text-align: end;">
                       <div style="font-size: 1.45rem; font-weight: 800; color: var(--primary); font-family: var(--font-heading);">${window.formatPrice(b.total_price)}</div>
@@ -285,25 +286,25 @@
                     <div style="font-size: 0.75rem; color: var(--text-muted);">
                       ${b.status === 'confirmed' 
                         ? (hoursRemaining >= 48 
-                            ? `🟢 الإلغاء المجاني متاح (متبقي ${Math.floor(hoursRemaining)} ساعة)` 
-                            : `🔴 سياسة عدم الاسترداد سارية (متبقي ${Math.max(0, Math.floor(hoursRemaining))} ساعة حتى الوصول)`)
+                            ? `<span style="display: inline-flex; align-items: center; gap: 0.3rem;"><i data-lucide="check-circle-2" style="color: var(--success); width: 1em; height: 1em;"></i> الإلغاء المجاني متاح (متبقي ${Math.floor(hoursRemaining)} ساعة)</span>` 
+                            : `<span style="display: inline-flex; align-items: center; gap: 0.3rem;"><i data-lucide="alert-circle" style="color: var(--danger); width: 1em; height: 1em;"></i> سياسة عدم الاسترداد سارية (متبقي ${Math.max(0, Math.floor(hoursRemaining))} ساعة حتى الوصول)</span>`)
                         : 'حالة الحجز: ' + b.status}
                     </div>
 
                     <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
                       ${b.status !== 'cancelled' ? `
                         <a href="voucher.html?id=${b.id}" target="_blank" class="btn btn-sm btn-outline" style="border-color: var(--secondary); color: var(--secondary); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;">
-                          <span>🎫</span> <span data-i18n="view_voucher_btn">${t('view_voucher_btn') || 'عرض / طباعة الفاتورة'}</span>
+                          <span><i data-lucide="qr-code"></i></span> <span data-i18n="view_voucher_btn">${t('view_voucher_btn') || 'عرض / طباعة الفاتورة'}</span>
                         </a>
                       ` : ''}
 
                       ${b.status !== 'cancelled' ? `
                         <button class="btn btn-sm btn-danger cancel-booking-btn" data-id="${b.id}" ${!isEligibleForFreeCancel ? 'style="opacity: 0.6;"' : ''}>
-                          <span>🚫</span> ${t('cancel_booking_btn')}
+                          <span><i data-lucide="x-circle"></i></span> ${t('cancel_booking_btn')}
                         </button>
                       ` : `
-                        <span style="font-size: 0.8125rem; font-weight: 700; color: var(--danger);">
-                          ✓ تم الإلغاء واسترداد المبلغ
+                        <span style="font-size: 0.8125rem; font-weight: 700; color: var(--danger); display: inline-flex; align-items: center; gap: 0.25rem;">
+                          <i data-lucide="check-circle-2"></i> تم الإلغاء واسترداد المبلغ
                         </span>
                       `}
                     </div>
@@ -322,6 +323,10 @@
             openCancelConfirm(id);
           });
         });
+
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
       }
 
       function openCancelConfirm(bookingId) {
