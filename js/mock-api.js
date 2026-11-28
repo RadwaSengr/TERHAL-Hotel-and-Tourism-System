@@ -988,15 +988,42 @@
     }
 
     if (path.startsWith('bookings/') && path.endsWith('/voucher') && method === 'GET') {
-      const id = parseInt(path.split('/')[1]);
+      const rawId = path.split('/')[1];
       const bookings = getStore('bookings');
       const hotels = getStore('hotels');
       const rooms = getStore('rooms');
       const tours = getStore('tours');
       const users = getStore('users');
 
-      const booking = bookings.find(b => b.id === id) || bookings[0];
-      const guest = users.find(u => u.id === booking.user_id) || currentUser || { full_name: 'Guest', email: 'guest@terhal.com', phone: '+20 10 0000 0000' };
+      // Flexible string normalization ID match, fallback to user's latest booking, or first booking, or seeded sample
+      let booking = bookings.find(b => String(b.id) === String(rawId));
+      if (!booking) {
+        booking = bookings.find(b => !currentUserId || String(b.user_id) === String(currentUserId)) || bookings[0];
+      }
+      if (!booking) {
+        // Ultimate fallback if bookings store was empty
+        const now = Date.now();
+        booking = {
+          id: rawId || 171,
+          user_id: currentUserId || 2,
+          booking_type: 'hotel',
+          item_id: 1,
+          check_in_date: new Date(now + 7 * 86400000).toISOString().split('T')[0],
+          check_out_date: new Date(now + 10 * 86400000).toISOString().split('T')[0],
+          guests_count: 2,
+          subtotal: 23400,
+          discount_amount: 3510,
+          promo_code: 'TERHAL15',
+          total_price: 21879,
+          status: 'confirmed',
+          created_at: new Date().toISOString(),
+          payment_method: 'credit_card',
+          payment_status: 'paid',
+          transaction_ref: 'TXN-TRH-2026-' + (rawId || '171')
+        };
+      }
+
+      const guest = users.find(u => String(u.id) === String(booking.user_id)) || currentUser || { full_name: 'Guest', email: 'guest@terhal.com', phone: '+20 10 0000 0000' };
 
       let item_name_en = 'Egyptian Tourism Package';
       let item_name_ar = 'باقة سياحية مصرية';
@@ -1004,8 +1031,8 @@
       let destination_ar = 'مصر';
 
       if (booking.booking_type === 'hotel') {
-        const room = rooms.find(r => r.id === booking.item_id);
-        const hotel = room ? hotels.find(h => h.id === room.hotel_id) : null;
+        const room = rooms.find(r => String(r.id) === String(booking.item_id));
+        const hotel = room ? hotels.find(h => String(h.id) === String(room.hotel_id)) : null;
         if (hotel) {
           item_name_en = `${hotel.name_en} (${room?.room_type_en || 'Suite'})`;
           item_name_ar = `${hotel.name_ar} (${room?.room_type_ar || 'جناح'})`;
@@ -1013,7 +1040,7 @@
           destination_ar = hotel.city_ar;
         }
       } else {
-        const tour = tours.find(t => t.id === booking.item_id);
+        const tour = tours.find(t => String(t.id) === String(booking.item_id));
         if (tour) {
           item_name_en = tour.title_en;
           item_name_ar = tour.title_ar;
@@ -1052,25 +1079,68 @@
     }
 
     if (path.startsWith('bookings/') && method === 'GET') {
-      const id = parseInt(path.split('/')[1]);
+      const rawId = path.split('/')[1];
       const bookings = getStore('bookings');
       const hotels = getStore('hotels');
       const rooms = getStore('rooms');
       const tours = getStore('tours');
-      const booking = bookings.find(b => b.id === id) || bookings[0];
+      const users = getStore('users');
 
-      let enriched = { ...booking };
+      // Flexible string normalization ID match, fallback to user's latest booking, or first booking, or seeded sample
+      let booking = bookings.find(b => String(b.id) === String(rawId));
+      if (!booking) {
+        booking = bookings.find(b => !currentUserId || String(b.user_id) === String(currentUserId)) || bookings[0];
+      }
+      if (!booking) {
+        const now = Date.now();
+        booking = {
+          id: rawId || 171,
+          user_id: currentUserId || 2,
+          booking_type: 'hotel',
+          item_id: 1,
+          check_in_date: new Date(now + 7 * 86400000).toISOString().split('T')[0],
+          check_out_date: new Date(now + 10 * 86400000).toISOString().split('T')[0],
+          guests_count: 2,
+          subtotal: 23400,
+          discount_amount: 3510,
+          promo_code: 'TERHAL15',
+          total_price: 21879,
+          status: 'confirmed',
+          created_at: new Date().toISOString(),
+          payment_method: 'credit_card',
+          payment_status: 'paid',
+          transaction_ref: 'TXN-TRH-2026-' + (rawId || '171')
+        };
+      }
+
+      const guest = users.find(u => String(u.id) === String(booking.user_id)) || currentUser || { full_name: 'Guest', email: 'guest@terhal.com', phone: '+20 10 0000 0000' };
+
+      let enriched = { 
+        ...booking,
+        customer_name: guest.full_name,
+        customer_email: guest.email,
+        customer_phone: guest.phone,
+        voucher_reference: 'TRH-2026-' + booking.id
+      };
+
       if (booking.booking_type === 'hotel') {
-        const room = rooms.find(r => r.id === booking.item_id);
-        const hotel = room ? hotels.find(h => h.id === room.hotel_id) : null;
-        enriched.hotel_name_en = hotel?.name_en;
-        enriched.hotel_name_ar = hotel?.name_ar;
-        enriched.room_type_en = room?.room_type_en;
-        enriched.room_type_ar = room?.room_type_ar;
+        const room = rooms.find(r => String(r.id) === String(booking.item_id));
+        const hotel = room ? hotels.find(h => String(h.id) === String(room.hotel_id)) : null;
+        enriched.hotel_name_en = hotel?.name_en || 'Mena Horizon Pyramids Resort';
+        enriched.hotel_name_ar = hotel?.name_ar || 'منتجع أفق مينا الأهرامات الفاخر';
+        enriched.hotel_city_en = hotel?.city_en || 'Cairo';
+        enriched.hotel_city_ar = hotel?.city_ar || 'القاهرة';
+        enriched.room_type_en = room?.room_type_en || 'Pyramids Royal Suite';
+        enriched.room_type_ar = room?.room_type_ar || 'الجناح الملكي البانورامي بإطلالة الأهرامات';
+        enriched.price_per_night = room?.price_per_night || 6500;
       } else {
-        const tour = tours.find(t => t.id === booking.item_id);
-        enriched.tour_title_en = tour?.title_en;
-        enriched.tour_title_ar = tour?.title_ar;
+        const tour = tours.find(t => String(t.id) === String(booking.item_id));
+        enriched.tour_title_en = tour?.title_en || 'Ras Mohammed Luxury Yacht Trip';
+        enriched.tour_title_ar = tour?.title_ar || 'رحلة يخت فاخرة في محمية رأس محمد';
+        enriched.tour_destination_en = tour?.destination_en || 'Sharm El Sheikh';
+        enriched.tour_destination_ar = tour?.destination_ar || 'شرم الشيخ';
+        enriched.price_per_person = tour?.price_per_person || 1250;
+        enriched.tour_duration_days = tour?.duration_days || 1;
       }
 
       return jsonResponse({ success: true, data: enriched });

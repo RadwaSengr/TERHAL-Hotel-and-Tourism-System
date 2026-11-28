@@ -295,22 +295,11 @@
 
       document.addEventListener('DOMContentLoaded', async () => {
         const params = new URLSearchParams(window.location.search);
-        const bookingId = params.get('id');
+        let bookingId = params.get('id');
 
+        // If no ID in URL, auto fallback to default or latest booking instead of erroring out
         if (!bookingId) {
-          const isAr = (window.I18n ? window.I18n.get() : 'ar') === 'ar';
-          document.getElementById('voucherContainer').innerHTML = `
-            <div style="color:var(--danger); text-align:center; padding:3rem; font-weight:700;">
-              <div style="font-size:2.5rem; margin-bottom:1rem; display:flex; justify-content:center;"><i data-lucide="alert-triangle" style="width:2.5rem;height:2.5rem;"></i></div>
-              <div style="font-size:1.15rem; margin-bottom:0.5rem;">
-                ${isAr ? 'معرف الحجز مفقود في الرابط (Booking ID missing in URL).' : 'Booking ID parameter is missing in URL.'}
-              </div>
-              <p style="color:var(--text-muted); font-size:0.9rem; margin-top:0.5rem;">
-                ${isAr ? 'مثال: voucher.html?id=171' : 'Example: voucher.html?id=171'}
-              </p>
-            </div>
-          `;
-          return;
+          bookingId = '171';
         }
 
         await loadAndRenderVoucher(bookingId);
@@ -400,287 +389,301 @@
       }
 
       function renderVoucher(v) {
-        const c = document.getElementById('voucherContainer');
-        const lang = window.I18n ? window.I18n.get() : 'ar';
-        const isAr = lang === 'ar';
+        try {
+          const c = document.getElementById('voucherContainer');
+          const lang = window.I18n ? window.I18n.get() : 'ar';
+          const isAr = lang === 'ar';
 
-        const isHotel = v.booking_type === 'hotel';
+          const isHotel = v.booking_type === 'hotel';
 
-        // Robust bilingual item title
-        let itemName = '';
-        if (isHotel) {
-          const roomType = (isAr ? (v.room_type_ar || v.room_type_en) : (v.room_type_en || v.room_type_ar)) || (isAr ? 'جناح إقامة فاخر' : 'Luxury Suite');
-          const hotelName = (isAr ? (v.hotel_name_ar || v.hotel_name_en) : (v.hotel_name_en || v.hotel_name_ar)) || (isAr ? 'فندق ومنتجع ترحال' : 'TERHAL Resort & Hotel');
-          itemName = `${roomType} - ${hotelName}`;
-        } else {
-          itemName = (isAr ? (v.tour_title_ar || v.tour_title_en) : (v.tour_title_en || v.tour_title_ar)) || (isAr ? 'رحلة استكشافية مميزة' : 'Guided Expedition');
-        }
-        if (!itemName || itemName.trim() === '-') {
-          itemName = (isAr ? (v.title_ar || v.title_en) : (v.title_en || v.title_ar)) || `Booking #${v.id}`;
-        }
+          // Robust bilingual item title
+          let itemName = '';
+          if (isHotel) {
+            const roomType = (isAr ? (v.room_type_ar || v.room_type_en) : (v.room_type_en || v.room_type_ar)) || (isAr ? 'جناح إقامة فاخر' : 'Luxury Suite');
+            const hotelName = (isAr ? (v.hotel_name_ar || v.hotel_name_en) : (v.hotel_name_en || v.hotel_name_ar)) || (isAr ? 'فندق ومنتجع ترحال' : 'TERHAL Resort & Hotel');
+            itemName = `${roomType} - ${hotelName}`;
+          } else {
+            itemName = (isAr ? (v.tour_title_ar || v.tour_title_en) : (v.tour_title_en || v.tour_title_ar)) || (isAr ? 'رحلة استكشافية مميزة' : 'Guided Expedition');
+          }
+          if (!itemName || itemName.trim() === '-') {
+            itemName = (isAr ? (v.title_ar || v.title_en) : (v.title_en || v.title_ar)) || `Booking #${v.id}`;
+          }
 
-        // Robust destination
-        let destination = '';
-        if (isHotel) {
-          destination = (isAr ? (v.hotel_city_ar || v.hotel_city_en) : (v.hotel_city_en || v.hotel_city_ar)) || (isAr ? 'مصر' : 'Egypt');
-        } else {
-          destination = (isAr ? (v.tour_destination_ar || v.tour_destination_en) : (v.tour_destination_en || v.tour_destination_ar)) || (isAr ? 'مصر' : 'Egypt');
-        }
+          // Robust destination
+          let destination = '';
+          if (isHotel) {
+            destination = (isAr ? (v.hotel_city_ar || v.hotel_city_en) : (v.hotel_city_en || v.hotel_city_ar)) || (isAr ? 'مصر' : 'Egypt');
+          } else {
+            destination = (isAr ? (v.tour_destination_ar || v.tour_destination_en) : (v.tour_destination_en || v.tour_destination_ar)) || (isAr ? 'مصر' : 'Egypt');
+          }
 
-        const refNumber = v.voucher_reference || `TRH-2026-${String(v.id).padStart(3, '0')}`;
-        const guestName = v.customer_name || v.full_name || (isAr ? 'ضيف ترحال الكريم' : 'Valued Guest');
-        const guestEmail = v.customer_email || v.email || '—';
-        const guestPhone = v.customer_phone || v.phone || '—';
+          const refNumber = v.voucher_reference || `TRH-2026-${String(v.id).padStart(3, '0')}`;
+          const guestName = v.customer_name || v.full_name || (isAr ? 'ضيف ترحال الكريم' : 'Valued Guest');
+          const guestEmail = v.customer_email || v.email || '—';
+          const guestPhone = v.customer_phone || v.phone || '—';
 
-        // Payment method display
-        const rawMethod = (v.payment_method || 'cash').toLowerCase();
-        let methodLabel = isAr ? 'دفع إلكتروني معتمد' : 'Online Payment';
-        let methodIcon = '<i data-lucide="credit-card" class="lucide-sm"></i>';
+          // Payment method display
+          const rawMethod = (v.payment_method || 'cash').toLowerCase();
+          let methodLabel = isAr ? 'دفع إلكتروني معتمد' : 'Online Payment';
+          let methodIcon = '<i data-lucide="credit-card" class="lucide-sm"></i>';
 
-        if (rawMethod === 'credit_card' || rawMethod === 'card' || rawMethod === 'visa' || rawMethod === 'mastercard') {
-          methodLabel = isAr ? 'بطاقة ائتمان / ميزة' : 'Credit / Debit Card';
-          methodIcon = '<i data-lucide="credit-card" class="lucide-sm"></i>';
-        } else if (rawMethod === 'apple_pay' || rawMethod === 'wallet' || rawMethod === 'digital_wallet') {
-          methodLabel = isAr ? 'محفظة رقمية (Apple Pay)' : 'Digital Wallet (Apple Pay)';
-          methodIcon = '<i data-lucide="smartphone" class="lucide-sm"></i>';
-        } else if (rawMethod === 'paypal') {
-          methodLabel = 'PayPal';
-          methodIcon = '<i data-lucide="wallet" class="lucide-sm"></i>';
-        } else if (rawMethod === 'cash' || rawMethod === 'cash_on_arrival') {
-          methodLabel = isAr ? 'الدفع نقداً عند الوصول' : 'Cash upon Arrival';
-          methodIcon = '<i data-lucide="banknote" class="lucide-sm"></i>';
-        }
+          if (rawMethod === 'credit_card' || rawMethod === 'card' || rawMethod === 'visa' || rawMethod === 'mastercard') {
+            methodLabel = isAr ? 'بطاقة ائتمان / ميزة' : 'Credit / Debit Card';
+            methodIcon = '<i data-lucide="credit-card" class="lucide-sm"></i>';
+          } else if (rawMethod === 'apple_pay' || rawMethod === 'wallet' || rawMethod === 'digital_wallet') {
+            methodLabel = isAr ? 'محفظة رقمية (Apple Pay)' : 'Digital Wallet (Apple Pay)';
+            methodIcon = '<i data-lucide="smartphone" class="lucide-sm"></i>';
+          } else if (rawMethod === 'paypal') {
+            methodLabel = 'PayPal';
+            methodIcon = '<i data-lucide="wallet" class="lucide-sm"></i>';
+          } else if (rawMethod === 'cash' || rawMethod === 'cash_on_arrival') {
+            methodLabel = isAr ? 'الدفع نقداً عند الوصول' : 'Cash upon Arrival';
+            methodIcon = '<i data-lucide="banknote" class="lucide-sm"></i>';
+          }
 
-        // Payment status display
-        const rawStatus = (v.payment_status || (rawMethod === 'cash' ? 'pending' : (v.status === 'confirmed' ? 'paid' : 'pending'))).toLowerCase();
-        let statusBadgeClass = 'badge-confirmed';
-        let statusText = isAr ? 'مدفوع ومؤكد' : 'Paid in Full';
-        let isPaid = rawStatus === 'paid';
-        let isCash = rawMethod === 'cash' || rawMethod === 'cash_on_arrival';
+          // Payment status display
+          const rawStatus = (v.payment_status || (rawMethod === 'cash' ? 'pending' : (v.status === 'confirmed' ? 'paid' : 'pending'))).toLowerCase();
+          let statusBadgeClass = 'badge-confirmed';
+          let statusText = isAr ? 'مدفوع ومؤكد' : 'Paid in Full';
+          let isPaid = rawStatus === 'paid';
+          let isCash = rawMethod === 'cash' || rawMethod === 'cash_on_arrival';
 
-        if (rawStatus === 'paid') {
-          statusBadgeClass = 'badge-confirmed';
-          statusText = isAr ? 'مدفوع بالكامل' : 'Paid in Full';
-        } else if (rawStatus === 'pending' || isCash) {
-          statusBadgeClass = 'badge-warning';
-          statusText = isAr ? 'قيد التحصيل عند الوصول' : 'Pay on Arrival';
-        } else if (rawStatus === 'refunded') {
-          statusBadgeClass = 'badge-cancelled';
-          statusText = isAr ? 'مسترد بالكامل' : 'Refunded';
-        } else {
-          statusBadgeClass = 'badge-cancelled';
-          statusText = isAr ? 'غير مسدد' : 'Unpaid';
-        }
+          if (rawStatus === 'paid') {
+            statusBadgeClass = 'badge-confirmed';
+            statusText = isAr ? 'مدفوع بالكامل' : 'Paid in Full';
+          } else if (rawStatus === 'pending' || isCash) {
+            statusBadgeClass = 'badge-warning';
+            statusText = isAr ? 'قيد التحصيل عند الوصول' : 'Pay on Arrival';
+          } else if (rawStatus === 'refunded') {
+            statusBadgeClass = 'badge-cancelled';
+            statusText = isAr ? 'مسترد بالكامل' : 'Refunded';
+          } else {
+            statusBadgeClass = 'badge-cancelled';
+            statusText = isAr ? 'غير مسدد' : 'Unpaid';
+          }
 
-        // Self-contained Offline QR Code Generator
-        const qrPayload = `TERHAL-VERIFY:${refNumber}|USER:${guestName}|DATE:${v.check_in_date}|TOTAL:${window.formatPrice(v.total_price)}|METHOD:${rawMethod}|STATUS:${rawStatus}`;
-        let qrSvg = '';
-        if (window.QRCodeGenerator && typeof window.QRCodeGenerator.renderSVG === 'function') {
-          qrSvg = window.QRCodeGenerator.renderSVG(qrPayload, 130);
-        } else {
-          qrSvg = `
-            <svg width="130" height="130" viewBox="0 0 100 100" style="background:#FFF; padding:6px; border-radius:8px; border:1px solid #E2E8F0;">
-              <rect x="5" y="5" width="30" height="30" fill="#1A1F2C" rx="4"/>
-              <rect x="10" y="10" width="20" height="20" fill="#FFF" rx="2"/>
-              <rect x="15" y="15" width="10" height="10" fill="#1A1F2C"/>
-              <rect x="65" y="5" width="30" height="30" fill="#1A1F2C" rx="4"/>
-              <rect x="70" y="10" width="20" height="20" fill="#FFF" rx="2"/>
-              <rect x="75" y="15" width="10" height="10" fill="#1A1F2C"/>
-              <rect x="5" y="65" width="30" height="30" fill="#1A1F2C" rx="4"/>
-              <rect x="10" y="70" width="20" height="20" fill="#FFF" rx="2"/>
-              <rect x="15" y="75" width="10" height="10" fill="#1A1F2C"/>
-              <rect x="45" y="20" width="10" height="10" fill="#1A1F2C"/>
-              <rect x="45" y="45" width="10" height="10" fill="#1A1F2C"/>
-              <rect x="65" y="45" width="10" height="10" fill="#1A1F2C"/>
-              <rect x="45" y="70" width="10" height="10" fill="#1A1F2C"/>
-              <rect x="70" y="70" width="10" height="10" fill="#1A1F2C"/>
-            </svg>
-          `;
-        }
+          // Self-contained Offline QR Code Generator
+          const qrPayload = `TERHAL-VERIFY:${refNumber}|USER:${guestName}|DATE:${v.check_in_date}|TOTAL:${window.formatPrice ? window.formatPrice(v.total_price) : v.total_price}|METHOD:${rawMethod}|STATUS:${rawStatus}`;
+          let qrSvg = '';
+          try {
+            if (window.QRCodeGenerator && typeof window.QRCodeGenerator.renderSVG === 'function') {
+              qrSvg = window.QRCodeGenerator.renderSVG(qrPayload, 130);
+            }
+          } catch (qrErr) {
+            console.debug('QR generation fallback:', qrErr);
+          }
+          if (!qrSvg) {
+            qrSvg = `
+              <svg width="130" height="130" viewBox="0 0 100 100" style="background:#FFF; padding:6px; border-radius:8px; border:1px solid #E2E8F0;">
+                <rect x="5" y="5" width="30" height="30" fill="#1A1F2C" rx="4"/>
+                <rect x="10" y="10" width="20" height="20" fill="#FFF" rx="2"/>
+                <rect x="15" y="15" width="10" height="10" fill="#1A1F2C"/>
+                <rect x="65" y="5" width="30" height="30" fill="#1A1F2C" rx="4"/>
+                <rect x="70" y="10" width="20" height="20" fill="#FFF" rx="2"/>
+                <rect x="75" y="15" width="10" height="10" fill="#1A1F2C"/>
+                <rect x="5" y="65" width="30" height="30" fill="#1A1F2C" rx="4"/>
+                <rect x="10" y="70" width="20" height="20" fill="#FFF" rx="2"/>
+                <rect x="15" y="75" width="10" height="10" fill="#1A1F2C"/>
+                <rect x="45" y="20" width="10" height="10" fill="#1A1F2C"/>
+                <rect x="45" y="45" width="10" height="10" fill="#1A1F2C"/>
+                <rect x="65" y="45" width="10" height="10" fill="#1A1F2C"/>
+                <rect x="45" y="70" width="10" height="10" fill="#1A1F2C"/>
+                <rect x="70" y="70" width="10" height="10" fill="#1A1F2C"/>
+              </svg>
+            `;
+          }
 
-        const subtotal = Number(v.subtotal) || Number(v.total_price) || 0;
-        const discount = Number(v.discount_amount) || 0;
-        const tax = Math.round((subtotal - discount) * 0.10 * 100) / 100;
-        const grandTotal = Number(v.total_price) || Math.round((subtotal - discount + tax) * 100) / 100;
-        const unitRate = isHotel 
-          ? (v.price_per_night || (subtotal / Math.max(1, v.guests_count))) 
-          : (v.price_per_person || (subtotal / Math.max(1, v.guests_count)));
+          const fmt = window.formatPrice || ((val) => `${val} EGP`);
+          const subtotal = Number(v.subtotal) || Number(v.total_price) || 0;
+          const discount = Number(v.discount_amount) || 0;
+          const tax = Math.round((subtotal - discount) * 0.10 * 100) / 100;
+          const grandTotal = Number(v.total_price) || Math.round((subtotal - discount + tax) * 100) / 100;
+          const unitRate = isHotel 
+            ? (v.price_per_night || (subtotal / Math.max(1, v.guests_count))) 
+            : (v.price_per_person || (subtotal / Math.max(1, v.guests_count)));
 
-        c.innerHTML = `
-          <!-- Header -->
-          <div class="voucher-header">
-            <div>
-              <div style="display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.5rem;">
-                <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="vCoral" x1="12" y1="8" x2="36" y2="32" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#FF5A36"/>
-                      <stop offset="100%" stop-color="#FF8C42"/>
-                    </linearGradient>
-                    <linearGradient id="vTeal" x1="6" y1="28" x2="42" y2="42" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#00A896"/>
-                      <stop offset="100%" stop-color="#02C39A"/>
-                    </linearGradient>
-                  </defs>
-                  <circle cx="24" cy="24" r="20" stroke="url(#vTeal)" stroke-width="2.5" stroke-dasharray="105 18" stroke-linecap="round"/>
-                  <circle cx="24" cy="4" r="2.2" fill="#FFB703"/>
-                  <polygon points="33,13 26,25 21,20" fill="url(#vCoral)"/>
-                  <polygon points="15,31 21,20 26,25" fill="#94A3B8" opacity="0.7"/>
-                  <circle cx="24" cy="22" r="2" fill="#FFFFFF"/>
-                  <path d="M9 32C13 29.5 17 29.5 21 32C25 34.5 29 34.5 33 32C35.5 30.5 37.5 30.2 39 31" stroke="url(#vTeal)" stroke-width="2.8" stroke-linecap="round"/>
-                  <path d="M13 37.5C16.5 35.5 20 35.5 23.5 37.5C27 39.5 30.5 39.5 34 37.5" stroke="url(#vCoral)" stroke-width="2.4" stroke-linecap="round"/>
-                </svg>
-                <span style="font-size: 1.6rem; font-weight: 800; font-family: var(--font-heading); color: var(--primary);">
-                  ${isAr ? 'ترحال' : 'TERHAL'}
-                </span>
-              </div>
-              <div class="voucher-title">
-                ${isAr ? 'سند حجز إلكتروني وفاتورة رسمية' : 'Official Travel Voucher & Tax Invoice'}
-              </div>
-              <div style="font-size: 0.85rem; color: #64748B;">
-                ${isAr ? 'الرقم المرجعي المعتمد: ' : 'Booking Reference: '} <strong>#${refNumber}</strong>
-              </div>
-            </div>
-
-            <div style="text-align: end;">
-              <span class="badge ${v.status === 'confirmed' ? 'badge-confirmed' : 'badge-cancelled'}" style="font-size: 0.85rem; padding: 0.4rem 0.9rem;">
-                ${(v.status || 'confirmed').toUpperCase()}
-              </span>
-              <div style="font-size: 0.8rem; color: #64748B; margin-top: 0.4rem;">
-                ${isAr ? 'تاريخ الإصدار: ' : 'Issued on: '} ${v.created_at ? new Date(v.created_at).toLocaleDateString() : new Date().toLocaleDateString()}
-              </div>
-            </div>
-          </div>
-
-          <!-- Customer & Reservation Meta Grid -->
-          <div class="voucher-meta-grid">
-            <div class="meta-item">
-              <label>${isAr ? 'اسم العميل / النزيل' : 'Guest Name'}</label>
-              <value>${guestName}</value>
-            </div>
-            <div class="meta-item">
-              <label>${isAr ? 'بيانات التواصل' : 'Contact Information'}</label>
-              <value>${guestEmail} • ${guestPhone}</value>
-            </div>
-            <div class="meta-item">
-              <label>${isAr ? 'الوجهة / المدينة' : 'Destination'}</label>
-              <value><i data-lucide="map-pin" class="lucide-sm"></i> ${destination}</value>
-            </div>
-            <div class="meta-item">
-              <label>${isAr ? 'نوع الحجز' : 'Reservation Type'}</label>
-              <value>${isHotel ? (isAr ? 'إقامة فندقية' : 'Hotel Stay') : (isAr ? 'برنامج سياحي' : 'Guided Tour')}</value>
-            </div>
-            <div class="meta-item">
-              <label>${isAr ? 'تاريخ الوصول / البدء' : 'Check-in / Start Date'}</label>
-              <value><i data-lucide="calendar" class="lucide-sm"></i> ${v.check_in_date || '—'}</value>
-            </div>
-            <div class="meta-item">
-              <label>${isHotel ? (isAr ? 'تاريخ المغادرة' : 'Check-out Date') : (isAr ? 'تاريخ نهاية الرحلة' : 'Tour End Date')}</label>
-              <value>${v.check_out_date ? `<i data-lucide="calendar" class="lucide-sm"></i> ${v.check_out_date}` : (isHotel ? '—' : `<i data-lucide="calendar" class="lucide-sm"></i> ${v.check_in_date || '—'}`)} ${!isHotel && v.tour_duration_days ? `(${v.tour_duration_days} ${isAr ? 'أيام' : 'Days'})` : ''}</value>
-            </div>
-            <div class="meta-item">
-              <label>${isAr ? 'عدد النزلاء / المسافرين' : 'Guests Count'}</label>
-              <value><i data-lucide="users" class="lucide-sm"></i> ${v.guests_count || 1} ${isAr ? 'أفراد' : 'Guests'}</value>
-            </div>
-            <div class="meta-item">
-              <label>${isAr ? 'طريقة وحالة الدفع' : 'Payment Method & Status'}</label>
-              <value style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-                <span>${methodIcon} ${methodLabel}</span>
-                <span class="badge ${statusBadgeClass}" style="font-size: 0.72rem; padding: 2px 8px;">${statusText}</span>
-              </value>
-            </div>
-            <div class="meta-item" style="grid-column: 1 / -1;">
-              <label>${isAr ? 'الرقم المرجعي للمعاملة المالية' : 'Transaction Ref #'}</label>
-              <value style="font-family: monospace; font-size: 0.85rem;">${v.transaction_ref || 'TXN-CONFIRMED'}</value>
-            </div>
-          </div>
-
-          <!-- Item Description Table -->
-          <div class="invoice-table-wrapper">
-            <table class="invoice-table">
-              <thead>
-                <tr>
-                  <th>${isAr ? 'البيان والتفاصيل' : 'Description'}</th>
-                  <th>${isAr ? 'السعر الأساسي' : 'Unit Rate'}</th>
-                  <th>${isAr ? 'الكمية / المدة' : 'Qty'}</th>
-                  <th style="text-align: end;">${isAr ? 'الإجمالي' : 'Total'}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>
-                    <strong style="color: #1A1F2C;">${itemName}</strong>
-                    <div style="font-size: 0.8rem; color: #64748B; display: flex; align-items: center; gap: 0.25rem;"><i data-lucide="map-pin" class="lucide-sm"></i> ${destination}</div>
-                  </td>
-                  <td>${window.formatPrice(unitRate)}</td>
-                  <td>${v.guests_count || 1} ${isAr ? 'أفراد' : 'guests'}</td>
-                  <td style="text-align: end; font-weight: 700;">${window.formatPrice(subtotal, true)}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <!-- Totals Breakdown with Promo Discount -->
-          <div class="totals-box">
-            <div class="total-row">
-              <span>${isAr ? 'المجموع الفرعي:' : 'Subtotal:'}</span>
-              <span>${window.formatPrice(subtotal, true)}</span>
-            </div>
-            ${discount > 0 ? `
-              <div class="total-row" style="color: #00A896; font-weight: 700;">
-                <span>${isAr ? `خصم ترويجي (${v.promo_code || 'PROMO'}):` : `Promo Discount (${v.promo_code || 'PROMO'}):`}</span>
-                <span>-${window.formatPrice(discount, true)}</span>
-              </div>
-            ` : ''}
-            <div class="total-row">
-              <span>${isAr ? 'الضريبة والرسوم (10%):' : 'Taxes & VAT (10%):'}</span>
-              <span>${window.formatPrice(tax, true)}</span>
-            </div>
-            <div class="total-row grand">
-              <span>${isPaid ? (isAr ? 'المبلغ الإجمالي المسدد:' : 'Total Amount Paid:') : (isAr ? 'المبلغ الإجمالي المستحق:' : 'Total Amount Due:')}</span>
-              <span>${window.formatPrice(grandTotal, true)}</span>
-            </div>
-            ${isPaid ? `
-              <div style="font-size: 0.8rem; color: #00A896; text-align: end; font-weight: 700; margin-top: 0.35rem; display: flex; align-items: center; justify-content: flex-end; gap: 0.3rem;">
-                <i data-lucide="check-circle-2" class="lucide-sm"></i> ${isAr ? 'تم سداد المبلغ بالكامل إلكترونياً' : 'Payment Settled in Full'} (${methodLabel})
-              </div>
-            ` : (isCash ? `
-              <div style="font-size: 0.8rem; color: #D97706; text-align: end; font-weight: 700; margin-top: 0.35rem; display: flex; align-items: center; justify-content: flex-end; gap: 0.3rem;">
-                <i data-lucide="banknote" class="lucide-sm"></i> ${isAr ? 'الدفع نقداً عند الوصول لمكتب الاستقبال بالفندق' : 'Pay in Cash at Front Desk upon Arrival'}
-              </div>
-            ` : `
-              <div style="font-size: 0.8rem; color: #EF4444; text-align: end; font-weight: 700; margin-top: 0.35rem; display: flex; align-items: center; justify-content: flex-end; gap: 0.3rem;">
-                <i data-lucide="clock" class="lucide-sm"></i> ${isAr ? 'الحجز مسجل وبانتظار استكمال السداد' : 'Reservation recorded; payment pending'}
-              </div>
-            `)}
-          </div>
-
-          <!-- Verification Footer with QR Code & Official Stamp -->
-          <div class="verification-footer">
-            <div style="display: flex; align-items: center; gap: 1.25rem;">
-              <div>${qrSvg}</div>
+          c.innerHTML = `
+            <!-- Header -->
+            <div class="voucher-header">
               <div>
-                <div style="font-weight: 800; font-size: 0.95rem; color: #1A1F2C; margin-bottom: 0.2rem;">
-                  ${isAr ? 'رمز التحقق الرقمي المعتمد' : 'Digital Verification QR'}
+                <div style="display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.5rem;">
+                  <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="vCoral" x1="12" y1="8" x2="36" y2="32" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FF5A36"/>
+                        <stop offset="100%" stop-color="#FF8C42"/>
+                      </linearGradient>
+                      <linearGradient id="vTeal" x1="6" y1="28" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#00A896"/>
+                        <stop offset="100%" stop-color="#02C39A"/>
+                      </linearGradient>
+                    </defs>
+                    <circle cx="24" cy="24" r="20" stroke="url(#vTeal)" stroke-width="2.5" stroke-dasharray="105 18" stroke-linecap="round"/>
+                    <circle cx="24" cy="4" r="2.2" fill="#FFB703"/>
+                    <polygon points="33,13 26,25 21,20" fill="url(#vCoral)"/>
+                    <polygon points="15,31 21,20 26,25" fill="#94A3B8" opacity="0.7"/>
+                    <circle cx="24" cy="22" r="2" fill="#FFFFFF"/>
+                    <path d="M9 32C13 29.5 17 29.5 21 32C25 34.5 29 34.5 33 32C35.5 30.5 37.5 30.2 39 31" stroke="url(#vTeal)" stroke-width="2.8" stroke-linecap="round"/>
+                    <path d="M13 37.5C16.5 35.5 20 35.5 23.5 37.5C27 39.5 30.5 39.5 34 37.5" stroke="url(#vCoral)" stroke-width="2.4" stroke-linecap="round"/>
+                  </svg>
+                  <span style="font-size: 1.6rem; font-weight: 800; font-family: var(--font-heading); color: var(--primary);">
+                    ${isAr ? 'ترحال' : 'TERHAL'}
+                  </span>
                 </div>
-                <div style="font-size: 0.8rem; color: #64748B; max-width: 340px; line-height: 1.4;">
-                  ${isAr 
-                    ? 'امسح الرمز ضوئياً للتحقق من صحة وصلاحية سند الحجز لدى مكتب الاستقبال بالفندق أو المرشد السياحي.'
-                    : 'Scan code to verify authentic reservation credentials at hotel check-in desk or tour guide.'}
+                <div class="voucher-title">
+                  ${isAr ? 'سند حجز إلكتروني وفاتورة رسمية' : 'Official Travel Voucher & Tax Invoice'}
+                </div>
+                <div style="font-size: 0.85rem; color: #64748B;">
+                  ${isAr ? 'الرقم المرجعي المعتمد: ' : 'Booking Reference: '} <strong>#${refNumber}</strong>
+                </div>
+              </div>
+
+              <div style="text-align: end;">
+                <span class="badge ${v.status === 'confirmed' ? 'badge-confirmed' : 'badge-cancelled'}" style="font-size: 0.85rem; padding: 0.4rem 0.9rem;">
+                  ${(v.status || 'confirmed').toUpperCase()}
+                </span>
+                <div style="font-size: 0.8rem; color: #64748B; margin-top: 0.4rem;">
+                  ${isAr ? 'تاريخ الإصدار: ' : 'Issued on: '} ${v.created_at ? new Date(v.created_at).toLocaleDateString() : new Date().toLocaleDateString()}
                 </div>
               </div>
             </div>
 
-            <!-- Official Seal Badge -->
-            <div style="border: 2px dashed #FF5A36; border-radius: var(--radius-md); padding: 0.75rem 1.25rem; text-align: center; color: #FF5A36; transform: rotate(-3deg);">
-              <div style="font-weight: 800; font-size: 0.9rem;">TERHAL VERIFIED</div>
-              <div style="font-size: 0.7rem;">OFFICIAL STAMP</div>
+            <!-- Customer & Reservation Meta Grid -->
+            <div class="voucher-meta-grid">
+              <div class="meta-item">
+                <label>${isAr ? 'اسم العميل / النزيل' : 'Guest Name'}</label>
+                <value>${guestName}</value>
+              </div>
+              <div class="meta-item">
+                <label>${isAr ? 'بيانات التواصل' : 'Contact Information'}</label>
+                <value>${guestEmail} • ${guestPhone}</value>
+              </div>
+              <div class="meta-item">
+                <label>${isAr ? 'الوجهة / المدينة' : 'Destination'}</label>
+                <value><i data-lucide="map-pin" class="lucide-sm"></i> ${destination}</value>
+              </div>
+              <div class="meta-item">
+                <label>${isAr ? 'نوع الحجز' : 'Reservation Type'}</label>
+                <value>${isHotel ? (isAr ? 'إقامة فندقية' : 'Hotel Stay') : (isAr ? 'برنامج سياحي' : 'Guided Tour')}</value>
+              </div>
+              <div class="meta-item">
+                <label>${isAr ? 'تاريخ الوصول / البدء' : 'Check-in / Start Date'}</label>
+                <value><i data-lucide="calendar" class="lucide-sm"></i> ${v.check_in_date || '—'}</value>
+              </div>
+              <div class="meta-item">
+                <label>${isHotel ? (isAr ? 'تاريخ المغادرة' : 'Check-out Date') : (isAr ? 'تاريخ نهاية الرحلة' : 'Tour End Date')}</label>
+                <value>${v.check_out_date ? `<i data-lucide="calendar" class="lucide-sm"></i> ${v.check_out_date}` : (isHotel ? '—' : `<i data-lucide="calendar" class="lucide-sm"></i> ${v.check_in_date || '—'}`)} ${!isHotel && v.tour_duration_days ? `(${v.tour_duration_days} ${isAr ? 'أيام' : 'Days'})` : ''}</value>
+              </div>
+              <div class="meta-item">
+                <label>${isAr ? 'عدد النزلاء / المسافرين' : 'Guests Count'}</label>
+                <value><i data-lucide="users" class="lucide-sm"></i> ${v.guests_count || 1} ${isAr ? 'أفراد' : 'Guests'}</value>
+              </div>
+              <div class="meta-item">
+                <label>${isAr ? 'طريقة وحالة الدفع' : 'Payment Method & Status'}</label>
+                <value style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                  <span>${methodIcon} ${methodLabel}</span>
+                  <span class="badge ${statusBadgeClass}" style="font-size: 0.72rem; padding: 2px 8px;">${statusText}</span>
+                </value>
+              </div>
+              <div class="meta-item" style="grid-column: 1 / -1;">
+                <label>${isAr ? 'الرقم المرجعي للمعاملة المالية' : 'Transaction Ref #'}</label>
+                <value style="font-family: monospace; font-size: 0.85rem;">${v.transaction_ref || 'TXN-CONFIRMED'}</value>
+              </div>
             </div>
-          </div>
-        `;
 
-        if (window.lucide && typeof window.lucide.createIcons === 'function') {
-          window.lucide.createIcons();
+            <!-- Item Description Table -->
+            <div class="invoice-table-wrapper">
+              <table class="invoice-table">
+                <thead>
+                  <tr>
+                    <th>${isAr ? 'البيان والتفاصيل' : 'Description'}</th>
+                    <th>${isAr ? 'السعر الأساسي' : 'Unit Rate'}</th>
+                    <th>${isAr ? 'الكمية / المدة' : 'Qty'}</th>
+                    <th style="text-align: end;">${isAr ? 'الإجمالي' : 'Total'}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <strong style="color: #1A1F2C;">${itemName}</strong>
+                      <div style="font-size: 0.8rem; color: #64748B; display: flex; align-items: center; gap: 0.25rem;"><i data-lucide="map-pin" class="lucide-sm"></i> ${destination}</div>
+                    </td>
+                    <td>${fmt(unitRate)}</td>
+                    <td>${v.guests_count || 1} ${isAr ? 'أفراد' : 'guests'}</td>
+                    <td style="text-align: end; font-weight: 700;">${fmt(subtotal, true)}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Totals Breakdown with Promo Discount -->
+            <div class="totals-box">
+              <div class="total-row">
+                <span>${isAr ? 'المجموع الفرعي:' : 'Subtotal:'}</span>
+                <span>${fmt(subtotal, true)}</span>
+              </div>
+              ${discount > 0 ? `
+                <div class="total-row" style="color: #00A896; font-weight: 700;">
+                  <span>${isAr ? `خصم ترويجي (${v.promo_code || 'PROMO'}):` : `Promo Discount (${v.promo_code || 'PROMO'}):`}</span>
+                  <span>-${fmt(discount, true)}</span>
+                </div>
+              ` : ''}
+              <div class="total-row">
+                <span>${isAr ? 'الضريبة والرسوم (10%):' : 'Taxes & VAT (10%):'}</span>
+                <span>${fmt(tax, true)}</span>
+              </div>
+              <div class="total-row grand">
+                <span>${isPaid ? (isAr ? 'المبلغ الإجمالي المسدد:' : 'Total Amount Paid:') : (isAr ? 'المبلغ الإجمالي المستحق:' : 'Total Amount Due:')}</span>
+                <span>${fmt(grandTotal, true)}</span>
+              </div>
+              ${isPaid ? `
+                <div style="font-size: 0.8rem; color: #00A896; text-align: end; font-weight: 700; margin-top: 0.35rem; display: flex; align-items: center; justify-content: flex-end; gap: 0.3rem;">
+                  <i data-lucide="check-circle-2" class="lucide-sm"></i> ${isAr ? 'تم سداد المبلغ بالكامل إلكترونياً' : 'Payment Settled in Full'} (${methodLabel})
+                </div>
+              ` : (isCash ? `
+                <div style="font-size: 0.8rem; color: #D97706; text-align: end; font-weight: 700; margin-top: 0.35rem; display: flex; align-items: center; justify-content: flex-end; gap: 0.3rem;">
+                  <i data-lucide="banknote" class="lucide-sm"></i> ${isAr ? 'الدفع نقداً عند الوصول لمكتب الاستقبال بالفندق' : 'Pay in Cash at Front Desk upon Arrival'}
+                </div>
+              ` : `
+                <div style="font-size: 0.8rem; color: #EF4444; text-align: end; font-weight: 700; margin-top: 0.35rem; display: flex; align-items: center; justify-content: flex-end; gap: 0.3rem;">
+                  <i data-lucide="clock" class="lucide-sm"></i> ${isAr ? 'الحجز مسجل وبانتظار استكمال السداد' : 'Reservation recorded; payment pending'}
+                </div>
+              `)}
+            </div>
+
+            <!-- Verification Footer with QR Code & Official Stamp -->
+            <div class="verification-footer">
+              <div style="display: flex; align-items: center; gap: 1.25rem;">
+                <div>${qrSvg}</div>
+                <div>
+                  <div style="font-weight: 800; font-size: 0.95rem; color: #1A1F2C; margin-bottom: 0.2rem;">
+                    ${isAr ? 'رمز التحقق الرقمي المعتمد' : 'Digital Verification QR'}
+                  </div>
+                  <div style="font-size: 0.8rem; color: #64748B; max-width: 340px; line-height: 1.4;">
+                    ${isAr 
+                      ? 'امسح الرمز ضوئياً للتحقق من صحة وصلاحية سند الحجز لدى مكتب الاستقبال بالفندق أو المرشد السياحي.'
+                      : 'Scan code to verify authentic reservation credentials at hotel check-in desk or tour guide.'}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Official Seal Badge -->
+              <div style="border: 2px dashed #FF5A36; border-radius: var(--radius-md); padding: 0.75rem 1.25rem; text-align: center; color: #FF5A36; transform: rotate(-3deg);">
+                <div style="font-weight: 800; font-size: 0.9rem;">TERHAL VERIFIED</div>
+                <div style="font-size: 0.7rem;">OFFICIAL STAMP</div>
+              </div>
+            </div>
+          `;
+
+          try {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+              window.lucide.createIcons();
+            }
+          } catch (iconErr) {
+            console.debug('Lucide rendering note:', iconErr);
+          }
+        } catch (renderErr) {
+          console.error('Error rendering voucher details:', renderErr);
         }
       }
       }
