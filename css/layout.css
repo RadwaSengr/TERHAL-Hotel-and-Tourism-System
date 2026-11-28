@@ -1128,8 +1128,26 @@ footer {
   }
 }
 
-/* Desktop Navigation Drawer Auth Hidden */
+/* Desktop Navigation (>= 901px): Always fully visible */
 @media (min-width: 901px) {
+  .navbar .nav-links {
+    display: flex !important;
+    position: static !important;
+    flex-direction: row !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+  .navbar .nav-actions #nav-auth-area,
+  .navbar .nav-actions .nav-auth-area,
+  .navbar .nav-actions .nav-user-actions {
+    display: inline-flex !important;
+  }
+  .navbar .mobile-toggle,
+  .navbar #mobileMenuBtn {
+    display: none !important;
+  }
   .nav-drawer-auth {
     display: none !important;
   }
