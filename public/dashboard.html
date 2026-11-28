@@ -344,21 +344,32 @@
         const warningEl = document.getElementById('cancelHoursWarning');
         const execBtn = document.getElementById('executeCancelBtn');
         const t = window.I18n.t;
+        const isAr = (window.I18n ? window.I18n.get() : 'ar') === 'ar';
+        const currency = isAr ? 'ج.م' : 'EGP';
+        const formattedRefund = `${Number(b.total_price).toLocaleString()} ${currency}`;
 
         const now = new Date();
         const checkInTime = new Date(b.check_in_date + 'T00:00:00');
         const hoursRemaining = (checkInTime - now) / (1000 * 60 * 60);
 
-        detailsEl.textContent = `حجز #${b.id} • تاريخ الوصول: ${b.check_in_date}`;
+        detailsEl.textContent = isAr 
+          ? `حجز #${b.id} • تاريخ الوصول: ${b.check_in_date}` 
+          : `Booking #${b.id} • Check-in: ${b.check_in_date}`;
 
         if (hoursRemaining >= 48) {
-          policyEl.textContent = `متبقي ${Math.floor(hoursRemaining)} ساعة على موعد الوصول. هذا الحجز مؤهل لاسترداد المبلغ بالكامل ($${b.total_price}) وإعادة إتاحة الغرفة.`;
+          policyEl.textContent = isAr
+            ? `متبقي ${Math.floor(hoursRemaining)} ساعة على موعد الوصول. هذا الحجز مؤهل لاسترداد المبلغ بالكامل (${formattedRefund}) وإعادة إتاحة الغرفة.`
+            : `${Math.floor(hoursRemaining)} hours remaining until check-in. This reservation is eligible for a full refund (${formattedRefund}) and room release.`;
           warningEl.style.display = 'none';
           execBtn.disabled = false;
         } else {
-          policyEl.textContent = `سياسة الإلغاء الصارمة: موعد الوصول بعد ${Math.max(0, Math.floor(hoursRemaining))} ساعة. لا يمكن إلغاء الحجز من حساب العميل وفقاً للشروط.`;
+          policyEl.textContent = isAr
+            ? `سياسة الإلغاء الصارمة: موعد الوصول بعد ${Math.max(0, Math.floor(hoursRemaining))} ساعة. لا يمكن إلغاء الحجز من حساب العميل وفقاً للشروط.`
+            : `Strict cancellation policy: Arrival is in ${Math.max(0, Math.floor(hoursRemaining))} hours. Self-service cancellation is not permitted within 48 hours of check-in.`;
           warningEl.style.display = 'flex';
-          warningEl.textContent = 'مخالفة شرط الإلغاء: الحجوزات داخل إطار 48 ساعة من الوصول غير قابلة للإلغاء أو الاسترداد للعملاء.';
+          warningEl.textContent = isAr
+            ? 'مخالفة شرط الإلغاء: الحجوزات داخل إطار 48 ساعة من الوصول غير قابلة للإلغاء أو الاسترداد للعملاء.'
+            : 'Cancellation policy violation: Bookings within 48 hours of check-in are strictly non-refundable for guests.';
           execBtn.disabled = true;
         }
 

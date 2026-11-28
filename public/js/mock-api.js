@@ -1146,30 +1146,54 @@
       return jsonResponse({ success: true, data: enriched });
     }
 
-    if (path.startsWith('bookings/') && path.endsWith('/cancel') && method === 'PATCH') {
-      const id = parseInt(path.split('/')[1]);
+    if (path.startsWith('bookings/') && path.endsWith('/cancel') && (method === 'POST' || method === 'PATCH' || method === 'PUT')) {
+      const rawId = path.split('/')[1];
       const bookings = getStore('bookings');
-      const booking = bookings.find(b => b.id === id);
+      const booking = bookings.find(b => String(b.id) === String(rawId));
       if (!booking) return jsonResponse({ success: false, message: 'Booking not found.' }, 404);
 
       booking.status = 'cancelled';
       booking.payment_status = 'refunded';
       setStore('bookings', bookings);
 
+      // Restore room availability if applicable
+      if (booking.booking_type === 'hotel' && booking.item_id) {
+        const rooms = getStore('rooms');
+        const room = rooms.find(r => String(r.id) === String(booking.item_id));
+        if (room) {
+          room.is_available = 1;
+          setStore('rooms', rooms);
+        }
+      }
+
+      // Restore tour available seats if applicable
+      if (booking.booking_type === 'tour' && booking.item_id) {
+        const tours = getStore('tours');
+        const tour = tours.find(t => String(t.id) === String(booking.item_id));
+        if (tour) {
+          tour.available_seats = (tour.available_seats || 0) + (booking.guests_count || 1);
+          setStore('tours', tours);
+        }
+      }
+
       // Audit Log
       const audit = getStore('audit_logs');
       audit.unshift({
         id: audit.length + 1,
-        user_id: currentUserId || 2,
+        user_id: currentUserId || booking.user_id || 2,
         user_email: currentUser ? currentUser.email : 'guest@terhal.com',
         action_type: 'BOOKING_CANCEL',
-        details: `Booking #${id} cancelled and refunded within 48h policy.`,
+        details: `Booking #${booking.id} cancelled and refunded within 48h policy.`,
         ip_address: 'Client-Interactive',
         created_at: new Date().toISOString()
       });
       setStore('audit_logs', audit);
 
-      return jsonResponse({ success: true, message: 'Reservation cancelled and refunded successfully.' });
+      return jsonResponse({
+        success: true,
+        message: 'Booking cancelled and refunded successfully',
+        booking
+      });
     }
 
     // 8. Reviews
