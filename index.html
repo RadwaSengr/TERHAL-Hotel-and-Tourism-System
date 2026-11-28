@@ -216,6 +216,26 @@
   <main id="catalogSection">
     <div class="container">
 
+      <!-- Catalog Header & Mobile View Mode Toggle (1-Col vs 2-Col Grid) -->
+      <div class="catalog-view-header">
+        <h2 class="catalog-section-title" id="catalogHeading" data-i18n="catalog_heading_hotels">الفنادق والمنتجعات المميزة</h2>
+        <div class="mobile-view-toggle" id="mobileViewToggle" role="group" aria-label="View Mode">
+          <button type="button" class="view-toggle-btn active" id="viewMode1Col" data-view="1-col" aria-label="عرض بطاقة كاملة" title="عرض بطاقة كاملة (1-Column)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="3" />
+            </svg>
+          </button>
+          <button type="button" class="view-toggle-btn" id="viewMode2Col" data-view="2-col" aria-label="عرض شبكة مصغرة" title="عرض شبكة مصغرة (2-Column)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7.5" height="7.5" rx="1.5" />
+              <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" />
+              <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" />
+              <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
       <!-- Live Catalog Cards Grid (Clean, unified layout with zero redundant filter bars) -->
       <section id="catalogGrid" class="cards-grid">
         <!-- Rendered dynamically by JavaScript -->
@@ -555,6 +575,7 @@
         setupFilters();
         setupAdvancedFiltersToggle();
         setupTrendingPills();
+        setupViewToggle();
         loadCatalog();
         loadDynamicTestimonials();
 
@@ -574,6 +595,7 @@
             renderCatalog();
             updateCategoryButtonTexts();
             updateSliderPriceLabel();
+            updateCatalogHeading();
           });
         }
       });
@@ -699,7 +721,53 @@
           const ratGroup = document.getElementById('filterRatingGroup');
           if (ratGroup) ratGroup.style.display = 'none';
         }
+        updateCatalogHeading();
         loadCatalog();
+      }
+
+      function updateCatalogHeading() {
+        const heading = document.getElementById('catalogHeading');
+        if (heading && window.I18n) {
+          const key = currentCategory === 'hotels' ? 'catalog_heading_hotels' : 'catalog_heading_tours';
+          heading.textContent = window.I18n.t(key);
+        }
+      }
+
+      function setupViewToggle() {
+        const btn1Col = document.getElementById('viewMode1Col');
+        const btn2Col = document.getElementById('viewMode2Col');
+        const catalogGrid = document.getElementById('catalogGrid');
+
+        // Read user's saved preference or default to 1-col
+        const savedView = localStorage.getItem('terhal_mobile_view') || '1-col';
+        applyView(savedView);
+
+        if (btn1Col) {
+          btn1Col.addEventListener('click', () => {
+            applyView('1-col');
+            localStorage.setItem('terhal_mobile_view', '1-col');
+          });
+        }
+
+        if (btn2Col) {
+          btn2Col.addEventListener('click', () => {
+            applyView('2-col');
+            localStorage.setItem('terhal_mobile_view', '2-col');
+          });
+        }
+
+        function applyView(mode) {
+          if (!catalogGrid) return;
+          if (mode === '2-col') {
+            catalogGrid.classList.add('grid-2-col');
+            if (btn2Col) btn2Col.classList.add('active');
+            if (btn1Col) btn1Col.classList.remove('active');
+          } else {
+            catalogGrid.classList.remove('grid-2-col');
+            if (btn1Col) btn1Col.classList.add('active');
+            if (btn2Col) btn2Col.classList.remove('active');
+          }
+        }
       }
 
       function setupFilters() {

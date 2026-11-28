@@ -55,6 +55,12 @@
       filter_search_placeholder: 'Search by hotel, room, or tour keyword...',
       filter_reset: 'Reset Filters',
 
+      // Catalog View Header
+      catalog_heading_hotels: 'Featured Hotels & Resorts',
+      catalog_heading_tours: 'Curated Tours & Expeditions',
+      view_mode_1col: 'Single Card View',
+      view_mode_2col: '2-Column Grid View',
+
       // Hotel & Room Cards
       per_night: '/ night',
       per_person: '/ person',
@@ -322,6 +328,12 @@
       filter_duration_any: 'أي مدة',
       filter_search_placeholder: 'ابحث باسم الفندق، الغرفة أو الرحلة...',
       filter_reset: 'إعادة تعيين الفلاتر',
+
+      // Catalog View Header
+      catalog_heading_hotels: 'الفنادق والمنتجعات المميزة',
+      catalog_heading_tours: 'الرحلات الاستكشافية والتجارب',
+      view_mode_1col: 'عرض بطاقة كاملة',
+      view_mode_2col: 'عرض شبكة مصغرة',
 
       // Hotel & Room Cards
       per_night: '/ ليلة',
