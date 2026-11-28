@@ -931,17 +931,19 @@ textarea.form-control {
 }
 
 /* Responsive Modal & Dialog Enhancements */
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .modal-backdrop {
     padding: 0.5rem;
     align-items: flex-end;
   }
   .modal-dialog {
-    max-width: 100% !important;
-    width: 100% !important;
+    max-width: 96% !important;
+    width: 96% !important;
     max-height: 92vh !important;
+    overflow-y: auto !important;
     border-radius: 20px 20px 0 0 !important;
-    margin: 0 !important;
+    margin: 0 auto !important;
+    -webkit-overflow-scrolling: touch;
   }
   .modal-header {
     padding: 1rem 1.25rem;
@@ -949,5 +951,6 @@ textarea.form-control {
   .modal-body {
     padding: 1.25rem 1rem;
     gap: 1rem;
+    overflow-y: auto;
   }
 }

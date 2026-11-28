@@ -329,10 +329,13 @@
         window.showToast(window.I18n.t('success'), 'success');
         closeBookingModal();
 
-        // Redirect customer to their dashboard to view confirmed reservation
+        const bookingId = response.booking_id || (response.data && response.data.id);
+        const redirectUrl = bookingId ? `voucher.html?id=${bookingId}` : 'dashboard.html';
+
+        // Instant redirect to voucher for confirmed reservation
         setTimeout(() => {
-          window.location.href = 'dashboard.html';
-        }, 1000);
+          window.location.href = redirectUrl;
+        }, 800);
       }
     } catch (err) {
       window.showToast(err.message || 'Booking submission failed.', 'error');

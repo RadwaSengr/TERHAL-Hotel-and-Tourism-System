@@ -199,12 +199,17 @@
       });
     }
 
-    if (!navActions) return;
+    if (!navActions) {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      return;
+    }
 
     if (loggedIn) {
-      const displayName = (user.full_name === 'System Administrator' || user.email === 'admin@hotelvoyage.com' || user.email === 'admin@terhal.com')
+      const displayName = (user && (user.full_name === 'System Administrator' || user.email === 'admin@hotelvoyage.com' || user.email === 'admin@terhal.com'))
         ? (lang === 'ar' ? 'مدير النظام' : 'System Administrator')
-        : (user.full_name || (lang === 'ar' ? 'المستخدم' : 'User'));
+        : ((user && user.full_name) || (lang === 'ar' ? 'المستخدم' : 'User'));
       const adminBadgeText = lang === 'ar' ? 'مسؤول' : 'Admin';
       const customerBadgeText = lang === 'ar' ? 'عميل' : 'Customer';
 
@@ -217,7 +222,7 @@
               ? `<span class="badge badge-role-admin">${adminBadgeText}</span>` 
               : `<span class="badge badge-role-customer">${customerBadgeText}</span>`}
           </a>
-          <button id="navLogoutBtn" class="nav-logout-btn" title="${t('nav_logout')}">
+          <button type="button" id="navLogoutBtn" class="nav-logout-btn" title="${t('nav_logout')}">
             <span><i data-lucide="log-out"></i></span>
             <span data-i18n="nav_logout">${t('nav_logout')}</span>
           </button>
@@ -239,7 +244,9 @@
           </a>
         </div>
       `;
-    // Create icons after rendering auth nav
+    }
+
+    // Immediately render Lucide icons in both desktop and mobile navbar
     if (window.lucide && typeof window.lucide.createIcons === 'function') {
       window.lucide.createIcons();
     }
