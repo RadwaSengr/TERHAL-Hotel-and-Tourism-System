@@ -169,115 +169,260 @@ function seed() {
   `);
 
   const roomsData = [
-    {
-      hotel_id: hotelIds[0],
-      room_type_en: 'Pyramids View Royal King Suite',
-      room_type_ar: 'الجناح الملكي كينغ بإطلالة الأهرامات',
-      price_per_night: 7800,
-      capacity: 2,
-      amenities: 'Full Pyramids Panorama, Private Balcony, Marble Bath, High-speed WiFi, 24/7 Butler',
-      is_available: 1,
-      image_url: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=900&q=80'
-    },
+    // Hotel 1: Mena Horizon Pyramids Resort (Cairo) -> 3,800 - 6,500 EGP (min_price: 3,800)
     {
       hotel_id: hotelIds[0],
       room_type_en: 'Grand Heritage Garden Deluxe',
       room_type_ar: 'غرفة ديلوكس بإطلالة الحدائق الملكية',
       price_per_night: 3800,
-      capacity: 3,
+      capacity: 2,
       amenities: 'Terrace to Gardens, King Bed, Espresso Bar, Luxury Egyptian Cotton Linens',
       is_available: 1,
       image_url: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80'
     },
     {
-      hotel_id: hotelIds[1],
-      room_type_en: 'Superior Nile Terrace Suite',
-      room_type_ar: 'جناح سوبيريور بتراس على النيل',
-      price_per_night: 4500,
-      capacity: 2,
-      amenities: 'Panoramic River View, Deep Soaking Tub, Smart TV, Sunset Lounge Access',
-      is_available: 1,
-      image_url: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80'
-    },
-    {
-      hotel_id: hotelIds[1],
-      room_type_en: 'Zamalek Executive Twin',
-      room_type_ar: 'غرفة الزمالك التنفيذية توأم',
-      price_per_night: 2200,
-      capacity: 2,
-      amenities: 'City & Nile Side View, Workstation, High-speed Fiber WiFi, Artisanal Minibar',
-      is_available: 1,
-      image_url: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=900&q=80'
-    },
-    {
-      hotel_id: hotelIds[2],
-      room_type_en: 'Overwater Beachfront Villa',
-      room_type_ar: 'فيلا شاطئية بإطلالة بحرية مباشرة',
-      price_per_night: 8500,
-      capacity: 4,
-      amenities: 'Direct Beach Access, Private Plunge Pool, Dive Gear Storage, Sunset Deck',
+      hotel_id: hotelIds[0],
+      room_type_en: 'Historic Pyramids View Executive Suite',
+      room_type_ar: 'جناح تنفيذي بإطلالة الأهرامات والحدائق',
+      price_per_night: 4800,
+      capacity: 3,
+      amenities: 'Pyramids Panorama Balcony, Workstation, High-speed Fiber WiFi, Marble Bath',
       is_available: 1,
       image_url: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80'
     },
     {
+      hotel_id: hotelIds[0],
+      room_type_en: 'Pyramids View Royal King Suite',
+      room_type_ar: 'الجناح الملكي كينغ بإطلالة الأهرامات',
+      price_per_night: 6500,
+      capacity: 2,
+      amenities: 'Full Pyramids Panorama, Private Balcony, Marble Bath, High-speed WiFi, 24/7 Butler',
+      is_available: 1,
+      image_url: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=900&q=80'
+    },
+
+    // Hotel 2: Nile Jewel Boutique Hotel (Cairo) -> 2,900 - 5,200 EGP (min_price: 2,900)
+    {
+      hotel_id: hotelIds[1],
+      room_type_en: 'Zamalek Nile View Deluxe Room',
+      room_type_ar: 'غرفة الزمالك ديلوكس بإطلالة النيل',
+      price_per_night: 2900,
+      capacity: 2,
+      amenities: 'Nile River View, Art-Deco Furniture, Egyptian Linens, Artisanal Minibar',
+      is_available: 1,
+      image_url: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=900&q=80'
+    },
+    {
+      hotel_id: hotelIds[1],
+      room_type_en: 'Boutique Classic River Suite',
+      room_type_ar: 'جناح كلاسيكي بوتيكي مطل على النيل',
+      price_per_night: 3800,
+      capacity: 2,
+      amenities: 'Private Balcony, Deep Soaking Tub, Smart TV, Sunset Lounge Access',
+      is_available: 1,
+      image_url: 'https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=900&q=80'
+    },
+    {
+      hotel_id: hotelIds[1],
+      room_type_en: 'Superior Nile Terrace Suite',
+      room_type_ar: 'جناح سوبيريور بتراس بانورامي على النيل',
+      price_per_night: 5200,
+      capacity: 2,
+      amenities: 'Panoramic River View, Deep Soaking Tub, Smart TV, Sunset Lounge Access, Gourmet Breakfast',
+      is_available: 1,
+      image_url: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80'
+    },
+
+    // Hotel 3: Coral Bay Sharm Resort & Spa (Sharm El Sheikh) -> 3,400 - 7,800 EGP (min_price: 3,400)
+    {
       hotel_id: hotelIds[2],
-      room_type_en: 'Coral Reef Deluxe King',
+      room_type_en: 'Coral Reef Deluxe King Room',
       room_type_ar: 'غرفة ديلوكس كينغ مطلة على الشعاب',
-      price_per_night: 3600,
+      price_per_night: 3400,
       capacity: 2,
       amenities: 'Red Sea Balcony, Jacuzzi, Snorkeling Passes, Complimentary Buffet Breakfast',
       is_available: 1,
       image_url: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80'
     },
     {
+      hotel_id: hotelIds[2],
+      room_type_en: 'Red Sea Panorama Suite',
+      room_type_ar: 'جناح بانوراما البحر الأحمر الفاخر',
+      price_per_night: 4600,
+      capacity: 3,
+      amenities: 'Sea View Terrace, Hydro-massage Shower, PADI Diving Club Discounts, Sunset Lounge',
+      is_available: 1,
+      image_url: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80'
+    },
+    {
+      hotel_id: hotelIds[2],
+      room_type_en: 'Overwater Beachfront Royal Villa',
+      room_type_ar: 'فيلا شاطئية ملكية بإطلالة بحرية مباشرة',
+      price_per_night: 7800,
+      capacity: 4,
+      amenities: 'Direct Beach Access, Private Plunge Pool, Dive Gear Storage, Sunset Deck, Butler Service',
+      is_available: 1,
+      image_url: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80'
+    },
+
+    // Hotel 4: El Gouna Azure Lagoon Hotel / Hurghada Azure Beach Resort (Hurghada) -> 2,600 - 5,400 EGP (min_price: 2,600)
+    {
+      hotel_id: hotelIds[3],
+      room_type_en: 'Azure Lagoon Deluxe Room',
+      room_type_ar: 'غرفة لاجون ديلوكس مطلة على البحيرة',
+      price_per_night: 2600,
+      capacity: 2,
+      amenities: 'Direct Lagoon Balcony, Kitesurfing Beach Shuttle, Sun Loungers, High-speed WiFi',
+      is_available: 1,
+      image_url: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=80'
+    },
+    {
+      hotel_id: hotelIds[3],
+      room_type_en: 'Premium Sea Breeze Terrace Room',
+      room_type_ar: 'غرفة بريميوم بتراس نسيم البحر',
+      price_per_night: 3900,
+      capacity: 2,
+      amenities: 'Panoramic Lagoon Views, King Size Bed, Espresso Machine, Marina Yacht Club Access',
+      is_available: 1,
+      image_url: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=900&q=80'
+    },
+    {
       hotel_id: hotelIds[3],
       room_type_en: 'Lagoon Waterfront Executive Suite',
       room_type_ar: 'جناح تنفيذي مباشر على بحيرة الجونة',
-      price_per_night: 6800,
+      price_per_night: 5400,
       capacity: 3,
       amenities: 'Private Jetty to Lagoon, Sunbeds, Nespresso Machine, Marina Shuttle Service',
       is_available: 1,
       image_url: 'https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=900&q=80'
     },
+
+    // Hotel 5: Karnak Royal Nile Palace / Luxor Temple View Palace (Luxor) -> 2,400 - 4,900 EGP (min_price: 2,400)
+    {
+      hotel_id: hotelIds[4],
+      room_type_en: 'Temple View Heritage Room',
+      room_type_ar: 'غرفة تراثية بإطلالة المعابد والنيل',
+      price_per_night: 2400,
+      capacity: 2,
+      amenities: 'Historic Architecture, Nile & Garden Views, Egyptian Cotton Bedding, Tea Station',
+      is_available: 1,
+      image_url: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=80'
+    },
+    {
+      hotel_id: hotelIds[4],
+      room_type_en: 'Ancient Thebes Deluxe Room',
+      room_type_ar: 'غرفة طيبة القديمة ديلوكس',
+      price_per_night: 3300,
+      capacity: 3,
+      amenities: 'Direct Nile Balcony, Hand-carved Wooden Furniture, Marble Bathroom, Pool Access',
+      is_available: 1,
+      image_url: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80'
+    },
     {
       hotel_id: hotelIds[4],
       room_type_en: 'Pharaonic Royal Suite',
       room_type_ar: 'الجناح الفرعوني الملكي على النيل',
-      price_per_night: 7200,
+      price_per_night: 4900,
       capacity: 2,
       amenities: 'Nile Panorama, Handcrafted Wood Decor, Egyptian Alabaster Bath, Sunset Tea Service',
       is_available: 1,
       image_url: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=900&q=80'
     },
+
+    // Hotel 6: Nubian Sunset Heritage Resort / Aswan Nubian Island Lodge (Aswan) -> 2,100 - 4,200 EGP (min_price: 2,100)
     {
       hotel_id: hotelIds[5],
       room_type_en: 'Traditional Nubian Riverview Room',
       room_type_ar: 'غرفة نوبية تقليدية مطلة على النيل',
-      price_per_night: 2400,
+      price_per_night: 2100,
       capacity: 2,
       amenities: 'Hand-painted Dome Ceiling, River Terrace, Homemade Nubian Breakfast, Felucca Tour',
       is_available: 1,
       image_url: 'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=900&q=80'
     },
     {
-      hotel_id: hotelIds[6],
-      room_type_en: 'Stanley Bridge Seafront Deluxe',
-      room_type_ar: 'غرفة ديلوكس مواجهة لكوبري ستانلي',
-      price_per_night: 3400,
+      hotel_id: hotelIds[5],
+      room_type_en: 'Nile Cataract Sunset Deluxe',
+      room_type_ar: 'غرفة شلالات النيل ديلوكس بإطلالة الغروب',
+      price_per_night: 2900,
       capacity: 2,
-      amenities: 'Mediterranean Sea View, Vintage Balcony, Marble Bathroom, Seafood Dining Discount',
+      amenities: 'Elephantine Island Cliff View, Shaded Balcony, Organic Local Tea, Sunset Felucca Pass',
+      is_available: 1,
+      image_url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80'
+    },
+    {
+      hotel_id: hotelIds[5],
+      room_type_en: 'Elephantine Royal Dome Suite',
+      room_type_ar: 'جناح القبة الملكية في جزيرة إلفنتين',
+      price_per_night: 4200,
+      capacity: 3,
+      amenities: 'Panoramic Cataract Nile View, Private Rooftop Terrace, Traditional Dinner Included',
+      is_available: 1,
+      image_url: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80'
+    },
+
+    // Hotel 7: Stanley Bay Mediterranean Hotel / Alexandria Mediterranean Grand (Alexandria) -> 2,200 - 4,500 EGP (min_price: 2,200)
+    {
+      hotel_id: hotelIds[6],
+      room_type_en: 'Mediterranean Seafront Classic Room',
+      room_type_ar: 'غرفة كلاسيكية بإطلالة البحر الأبيض المتوسط',
+      price_per_night: 2200,
+      capacity: 2,
+      amenities: 'Corniche Sea View, Vintage Balcony, Marble Bathroom, Fresh Seafood Breakfast',
       is_available: 1,
       image_url: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80'
     },
     {
-      hotel_id: hotelIds[7],
-      room_type_en: 'Salt-Rock Mountain Sanctuary',
-      room_type_ar: 'جناح صخور الملح الجبلي الطبيعي',
-      price_per_night: 2800,
+      hotel_id: hotelIds[6],
+      room_type_en: 'Royal Alexandria Corniche Suite',
+      room_type_ar: 'جناح كورنيش الإسكندرية الملكي',
+      price_per_night: 3400,
+      capacity: 3,
+      amenities: 'Panoramic Stanley Bay Vista, High Ceilings, Jacuzzi Bath, Afternoon High Tea',
+      is_available: 1,
+      image_url: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=900&q=80'
+    },
+    {
+      hotel_id: hotelIds[6],
+      room_type_en: 'Stanley Bridge Seafront Deluxe',
+      room_type_ar: 'غرفة ديلوكس مواجهة لكوبري ستانلي',
+      price_per_night: 4500,
       capacity: 2,
-      amenities: 'Kershef Mud-Salt Walls, Starlight Skylight, Organic Oasis Dining, Spring Water Pool',
+      amenities: 'Direct Stanley Bridge View, Private Terrace, Seafood Dining Club Privileges',
+      is_available: 1,
+      image_url: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=900&q=80'
+    },
+
+    // Hotel 8: Adrere Desert Eco-Lodge Siwa / Siwa Oasis Eco-Sanctuary (Siwa) -> 1,950 - 3,600 EGP (min_price: 1,950)
+    {
+      hotel_id: hotelIds[7],
+      room_type_en: 'Desert Starlight Eco-Room',
+      room_type_ar: 'غرفة واحة النجوم البيئية بسيوة',
+      price_per_night: 1950,
+      capacity: 2,
+      amenities: 'Kershef Mud-Salt Architecture, Beeswax Candlelight, Organic Oasis Breakfast, Spring Pool',
+      is_available: 1,
+      image_url: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=900&q=80'
+    },
+    {
+      hotel_id: hotelIds[7],
+      room_type_en: 'Siwa Palm Garden Lodge',
+      room_type_ar: 'لودج بساتين نخيل سيوة والينابيع',
+      price_per_night: 2600,
+      capacity: 3,
+      amenities: 'Olive Wood Shaded Patio, Natural Hot Spring Access, Desert 4x4 Tour Discount',
       is_available: 1,
       image_url: 'https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=900&q=80'
+    },
+    {
+      hotel_id: hotelIds[7],
+      room_type_en: 'Salt-Rock Mountain Sanctuary Suite',
+      room_type_ar: 'جناح صخور الملح الجبلي الطبيعي الملكي',
+      price_per_night: 3600,
+      capacity: 2,
+      amenities: 'Hand-carved Salt Rock Bed, Skylight for Stargazing, Private Thermal Pool, Candlelit Dinner',
+      is_available: 1,
+      image_url: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80'
     }
   ];
 
