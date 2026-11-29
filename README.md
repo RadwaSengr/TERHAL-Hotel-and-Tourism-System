@@ -43,7 +43,7 @@
 
 ---
 
-## ✨ Key System Features
+##  Key System Features
 
 ### 1. Unified Egyptian Destination Discovery
 - Seamless switching between **Hotels & Luxury Resorts** and **Guided Expeditions & Tours**.
@@ -83,7 +83,7 @@
 
 ---
 
-## 📂 Project Structure
+##  Project Structure
 
 ```
 terhal-hotel-tourism-system/
@@ -135,7 +135,7 @@ terhal-hotel-tourism-system/
 
 ---
 
-## 🗄️ Relational Schema (ERD)
+##  Relational Schema (ERD)
 
 ```mermaid
 erDiagram
@@ -249,7 +249,7 @@ erDiagram
 
 ---
 
-## ⚡ Quick Start & Installation
+##  Quick Start & Installation
 
 ### Prerequisites
 - [Node.js](https://nodejs.org/) version **18.x** or higher.
@@ -289,7 +289,7 @@ TERHAL is pre-configured for 1-click cloud deployment on platforms like **Render
 
 ---
 
-## 🔑 Demo Accounts & Seeded Credentials
+##  Demo Accounts & Seeded Credentials
 
 | Account Role | Email Address | Password | Permissions & Scope |
 | :--- | :--- | :--- | :--- |
@@ -297,11 +297,11 @@ TERHAL is pre-configured for 1-click cloud deployment on platforms like **Render
 | **Customer (Primary)** | `customer@gmail.com` | `Customer@123456` | Booking reservations, customer dashboard, review submissions, policy cancellations, E-Voucher downloads. |
 | **Customer (Secondary)** | `sarah@outlook.com` | `Customer@123456` | Secondary customer profile for cross-user security and voucher privacy testing. |
 
-> 💡 **Quick Login:** On `login.html`, click **"🔑 حساب المدير (Admin)"** or **"👤 حساب عميل (Customer)"** to automatically prefill demo credentials.
+>  **Quick Login:** On `login.html`, click **"🔑 حساب المدير (Admin)"** or **"👤 حساب عميل (Customer)"** to automatically prefill demo credentials.
 
 ---
 
-## 🧪 Automated Verification Suite
+##  Automated Verification Suite
 
 Run the comprehensive 43-point end-to-end verification test suite:
 
@@ -324,7 +324,7 @@ npm test
 
 ---
 
-## 📜 Available NPM Scripts
+##  Available NPM Scripts
 
 - `npm start`: Starts the Express web server on port `3000`.
 - `npm run seed`: Clears and re-seeds the SQLite database with fresh Egyptian hotels, rooms, tours, reviews, and test accounts.
@@ -332,5 +332,5 @@ npm test
 
 ---
 
-## 📄 License
+##  License
 This project is developed as part of an **Enterprise Information Systems (EIS)** Capstone Project. Licensed under the [ISC License](LICENSE).
