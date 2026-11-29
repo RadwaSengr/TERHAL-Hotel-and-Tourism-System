@@ -80,11 +80,11 @@
         <form id="signinForm">
           <div class="form-group">
             <label class="form-label" data-i18n="auth_email">البريد الإلكتروني</label>
-            <input type="email" id="loginEmail" class="form-control" required placeholder="admin@hotelvoyage.com" />
+            <input type="email" id="loginEmail" class="form-control" required placeholder="name@example.com" value="" />
           </div>
           <div class="form-group">
             <label class="form-label" data-i18n="auth_password">كلمة المرور</label>
-            <input type="password" id="loginPassword" class="form-control" required placeholder="••••••••" />
+            <input type="password" id="loginPassword" class="form-control" required placeholder="••••••••" value="" />
           </div>
           <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block" style="margin-top: 1.25rem;">
             <span data-i18n="auth_signin_btn">دخول الحساب</span>
@@ -120,21 +120,6 @@
             <span data-i18n="auth_signup_btn">تسجيل الحساب</span>
           </button>
         </form>
-
-        <!-- Instant Demo Buttons -->
-        <div style="margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px dashed var(--border-color);">
-          <div style="font-size: 0.8125rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.75rem; text-align: center;" data-i18n="demo_accounts_title">
-            بيانات حسابات تجريبية سريعة
-          </div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem;">
-            <button type="button" id="demoAdminBtn" class="btn btn-secondary btn-sm" style="font-size: 0.8rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;">
-              <i data-lucide="shield-check" class="lucide-sm"></i> حساب المدير (Admin)
-            </button>
-            <button type="button" id="demoCustomerBtn" class="btn btn-secondary btn-sm" style="font-size: 0.8rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;">
-              <i data-lucide="user" class="lucide-sm"></i> حساب عميل (Customer)
-            </button>
-          </div>
-        </div>
 
       </div>
 
@@ -181,19 +166,6 @@
       if (window.location.hash === '#register' || urlParams.get('mode') === 'register') {
         showSignup();
       }
-
-      // Demo buttons prefill
-      document.getElementById('demoAdminBtn').onclick = () => {
-        showSignin();
-        document.getElementById('loginEmail').value = 'admin@hotelvoyage.com';
-        document.getElementById('loginPassword').value = 'Admin@123456';
-      };
-
-      document.getElementById('demoCustomerBtn').onclick = () => {
-        showSignin();
-        document.getElementById('loginEmail').value = 'customer@gmail.com';
-        document.getElementById('loginPassword').value = 'Customer@123456';
-      };
 
       // Handle Signin
       signinForm.onsubmit = async (e) => {
